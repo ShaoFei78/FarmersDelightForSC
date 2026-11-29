@@ -70,6 +70,13 @@ def main():
         item["name"] = RENAME.get(item["name"], item["name"])
     # Remove old items.
     items = [item for item in items if item["name"] not in REMOVE]
+    for item in items:
+        if item["name"] == "sweet_berries":
+            item.update(nutrition=1, saturation=0.1, foodType="Fruit", sickness=0.0)
+        elif item["name"] == "milk_bottle":
+            item.update(nutrition=1, saturation=0.1, foodType="None", sickness=0.0)
+        elif item["name"] == "honey_bottle":
+            item.update(nutrition=2, saturation=0.2, foodType="None", sickness=0.0)
     by_name = {item["name"]: item for item in items}
     max_index = max(item["index"] for item in items)
     slot = max(item["slot"] for item in items) + 1

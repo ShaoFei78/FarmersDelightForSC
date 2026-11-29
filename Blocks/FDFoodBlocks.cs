@@ -26,11 +26,40 @@ namespace Game {
             DefaultDisplayName = "Pie";
             DefaultCategory = "Food";
             DefaultIsInteractive = true;
+            IsTransparent = true;
+            DefaultIconViewOffset = new Vector3(0f, 2.5f, 0.6f);
+            DefaultIconViewScale = 1.1f;
         }
 
         public static int GetType(int data) => data & 3;
         public static int GetServings(int data) => (data >> 4) & 15;
         public static int MakeData(int type, int servings) => (type & 3) | ((servings & 15) << 4);
+
+        public override bool IsFaceTransparent(SubsystemTerrain subsystemTerrain, int face, int value) => true;
+
+        public override void GenerateTerrainVertices(BlockGeometryGenerator generator, TerrainGeometry geometry, int value, int x, int y, int z) {
+            int data = Terrain.ExtractData(value);
+            int servings = GetServings(data);
+            if (servings >= 1) {
+                BlockMesh model = FDBlockModels.Get($"{Types[GetType(data)]}:{servings}");
+                if (model != null) {
+                    generator.GenerateShadedMeshVertices(
+                        this,
+                        x,
+                        y,
+                        z,
+                        model,
+                        Color.White,
+                        null,
+                        null,
+                        geometry.GetGeometry(FDBlockBase.Atlas).SubsetAlphaTest
+                    );
+                    return;
+                }
+            }
+            base.GenerateTerrainVertices(generator, geometry, value, x, y, z);
+        }
+
 
         public override int GetFaceTextureSlot(int face, int value) {
             int data = Terrain.ExtractData(value);
@@ -72,6 +101,7 @@ namespace Game {
         public override float ModelHeight => 0.25f;
         protected override int GetDisplayData(int data) => FDFeastBlock.GetType(data);
         public static readonly string[] Types = ["roast_chicken", "stuffed_pumpkin", "honey_glazed_ham", "shepherds_pie", "gleaming_salad", "rice_roll_medley"];
+        public static readonly string[] ModelNames = ["roast_chicken_block", "stuffed_pumpkin_block", "honey_glazed_ham_block", "shepherds_pie_block", "gleaming_salad_block", "rice_roll_medley_block"];
         int[] m_top = new int[6];
         int[] m_side = new int[6];
 
@@ -92,11 +122,31 @@ namespace Game {
             DefaultDisplayName = "Feast";
             DefaultCategory = "Food";
             DefaultIsInteractive = true;
+            IsTransparent = true;
+            DefaultIconViewOffset = new Vector3(0f, 2.5f, 0.6f);
+            DefaultIconViewScale = 1.1f;
         }
 
         public static int GetType(int data) => data & 7;
         public static int GetServings(int data) => (data >> 4) & 15;
         public static int MakeData(int type, int servings) => (type & 7) | ((servings & 15) << 4);
+
+        public static int GetMaxServings(int type) => type == 5 ? 8 : 4;
+
+        public override bool IsFaceTransparent(SubsystemTerrain subsystemTerrain, int face, int value) => true;
+
+        public override void GenerateTerrainVertices(BlockGeometryGenerator generator, TerrainGeometry geometry, int value, int x, int y, int z) {
+            int data = Terrain.ExtractData(value);
+            int type = Math.Clamp(GetType(data), 0, 5);
+            int servings = Math.Clamp(GetServings(data), 0, GetMaxServings(type));
+            BlockMesh model = FDBlockModels.Get($"{ModelNames[type]}:{servings}");
+            if (model != null) {
+                generator.GenerateShadedMeshVertices(this, x, y, z, model, Color.White, null, null,
+                    geometry.GetGeometry(FDBlockBase.Atlas).SubsetAlphaTest);
+                return;
+            }
+            base.GenerateTerrainVertices(generator, geometry, value, x, y, z);
+        }
 
         public override int GetFaceTextureSlot(int face, int value) {
             int data = Terrain.ExtractData(value);
@@ -106,7 +156,7 @@ namespace Game {
 
         public override IEnumerable<int> GetCreativeValues() {
             for (int i = 0; i < 6; i++) {
-                yield return Terrain.MakeBlockValue(BlockIndex, 0, MakeData(i, 4));
+                yield return Terrain.MakeBlockValue(BlockIndex, 0, MakeData(i, GetMaxServings(i)));
             }
         }
 
