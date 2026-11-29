@@ -83,7 +83,7 @@
         "beef",
         "bacon",
         "minced_beef",
-        "mutton_chops",
+        "venison_chops",
         "cod",
         "cod_slice",
         "salmon_slice",
@@ -146,7 +146,7 @@
         "beef",
         "bacon",
         "minced_beef",
-        "mutton_chops"
+        "venison_chops"
       ],
       [
         "rice"
@@ -344,8 +344,8 @@
   {
     "ingredients": [
       [
-        "beef",
-        "mutton_chops"
+        "venison",
+        "venison_chops"
       ],
       [
         "raw_pasta"
@@ -354,7 +354,7 @@
         "tomato_sauce"
       ]
     ],
-    "result": "pasta_with_mutton_chop",
+    "result": "pasta_with_venison_chop",
     "count": 1,
     "container": null,
     "time": 200

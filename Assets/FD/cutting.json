@@ -210,16 +210,6 @@
     ]
   },
   {
-    "input": "cooked_beef",
-    "tool": 0,
-    "results": [
-      {
-        "name": "cooked_mutton_chops",
-        "count": 2
-      }
-    ]
-  },
-  {
     "input": "cooked_cod",
     "tool": 0,
     "results": [
@@ -376,26 +366,6 @@
     ]
   },
   {
-    "input": "pumpkin",
-    "tool": 0,
-    "results": [
-      {
-        "name": "pumpkin",
-        "count": 9
-      }
-    ]
-  },
-  {
-    "input": "beef",
-    "tool": 0,
-    "results": [
-      {
-        "name": "mutton_chops",
-        "count": 2
-      }
-    ]
-  },
-  {
     "input": "oak_wood",
     "tool": 0,
     "results": [
@@ -430,16 +400,6 @@
       {
         "name": "bacon",
         "count": 2
-      }
-    ]
-  },
-  {
-    "input": "pumpkin",
-    "tool": 0,
-    "results": [
-      {
-        "name": "pumpkin",
-        "count": 4
       }
     ]
   },
@@ -652,6 +612,76 @@
       {
         "name": "stick",
         "count": 1
+      }
+    ]
+  },
+  {
+    "input": "venison",
+    "tool": 0,
+    "results": [
+      {
+        "name": "venison_chops",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "input": "cooked_venison",
+    "tool": 0,
+    "results": [
+      {
+        "name": "cooked_venison_chops",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "input": "venison",
+    "tool": 0,
+    "results": [
+      {
+        "name": "venison_chops",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "input": "cooked_venison",
+    "tool": 0,
+    "results": [
+      {
+        "name": "cooked_venison_chops",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "input": "pumpkin",
+    "tool": 0,
+    "results": [
+      {
+        "name": "pumpkin_slice",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "input": "venison",
+    "tool": 0,
+    "results": [
+      {
+        "name": "venison_chops",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "input": "cooked_venison",
+    "tool": 0,
+    "results": [
+      {
+        "name": "cooked_venison_chops",
+        "count": 2
       }
     ]
   }

@@ -80,22 +80,13 @@
         "cooked_beef",
         "cooked_bacon",
         "beef_patty",
-        "cooked_mutton_chops"
+        "cooked_venison_chops"
       ],
       [
         "stick"
       ]
     ],
     "result": "barbecue_stick",
-    "count": 1
-  },
-  {
-    "ingredients": [
-      [
-        "beetroot"
-      ]
-    ],
-    "result": "beetroot_crate",
     "count": 1
   },
   {
@@ -115,15 +106,6 @@
     ],
     "result": "cabbage",
     "count": 9
-  },
-  {
-    "ingredients": [
-      [
-        "cabbage"
-      ]
-    ],
-    "result": "cabbage_crate",
-    "count": 1
   },
   {
     "ingredients": [
@@ -181,15 +163,6 @@
     ],
     "result": "canvas_sign",
     "count": 3
-  },
-  {
-    "ingredients": [
-      [
-        "carrot"
-      ]
-    ],
-    "result": "carrot_crate",
-    "count": 1
   },
   {
     "ingredients": [
@@ -417,18 +390,6 @@
   {
     "ingredients": [
       [
-        "gold_ingot"
-      ],
-      [
-        "stick"
-      ]
-    ],
-    "result": "golden_knife",
-    "count": 1
-  },
-  {
-    "ingredients": [
-      [
         "cooked_cod",
         "cooked_salmon_slice"
       ],
@@ -645,8 +606,7 @@
         "bread"
       ],
       [
-        "cooked_beef",
-        "cooked_mutton_chops"
+        "cooked_venison_chops"
       ],
       [
         "cabbage",
@@ -656,7 +616,7 @@
         "onion"
       ]
     ],
-    "result": "mutton_wrap",
+    "result": "venison_wrap",
     "count": 1
   },
   {
@@ -667,15 +627,6 @@
     ],
     "result": "onion",
     "count": 9
-  },
-  {
-    "ingredients": [
-      [
-        "onion"
-      ]
-    ],
-    "result": "onion_crate",
-    "count": 1
   },
   {
     "ingredients": [
@@ -702,15 +653,6 @@
       ]
     ],
     "result": "pie_crust",
-    "count": 1
-  },
-  {
-    "ingredients": [
-      [
-        "potato"
-      ]
-    ],
-    "result": "potato_crate",
     "count": 1
   },
   {
@@ -770,24 +712,6 @@
   {
     "ingredients": [
       [
-        "rice"
-      ]
-    ],
-    "result": "rice_bag",
-    "count": 1
-  },
-  {
-    "ingredients": [
-      [
-        "rice_panicle"
-      ]
-    ],
-    "result": "rice_bale",
-    "count": 1
-  },
-  {
-    "ingredients": [
-      [
         "rice_bag"
       ]
     ],
@@ -839,7 +763,7 @@
   {
     "ingredients": [
       [
-        "cooked_mutton_chops"
+        "cooked_venison_chops"
       ],
       [
         "beetroot"
@@ -854,7 +778,7 @@
         "tomato"
       ]
     ],
-    "result": "roasted_mutton_chops",
+    "result": "roasted_venison_chops",
     "count": 1
   },
   {
@@ -969,15 +893,15 @@
       ],
       [
         "cooked_beef",
-        "cooked_mutton_chops"
+        "cooked_venison_chops"
       ],
       [
         "cooked_beef",
-        "cooked_mutton_chops"
+        "cooked_venison_chops"
       ],
       [
         "cooked_beef",
-        "cooked_mutton_chops"
+        "cooked_venison_chops"
       ],
       [
         "onion"
@@ -1033,15 +957,6 @@
     ],
     "result": "straw",
     "count": 9
-  },
-  {
-    "ingredients": [
-      [
-        "straw"
-      ]
-    ],
-    "result": "straw_bale",
-    "count": 1
   },
   {
     "ingredients": [
@@ -1134,15 +1049,6 @@
   {
     "ingredients": [
       [
-        "tomato"
-      ]
-    ],
-    "result": "tomato_crate",
-    "count": 1
-  },
-  {
-    "ingredients": [
-      [
         "tomato",
         "rotten_tomato"
       ]
@@ -1178,6 +1084,303 @@
       ]
     ],
     "result": "wooden_basket",
+    "count": 1
+  },
+  {
+    "ingredients": [
+      [
+        "carrot"
+      ],
+      [
+        "carrot"
+      ],
+      [
+        "carrot"
+      ],
+      [
+        "carrot"
+      ],
+      [
+        "carrot"
+      ],
+      [
+        "carrot"
+      ],
+      [
+        "carrot"
+      ],
+      [
+        "carrot"
+      ],
+      [
+        "carrot"
+      ]
+    ],
+    "result": "carrot_crate",
+    "count": 1
+  },
+  {
+    "ingredients": [
+      [
+        "potato"
+      ],
+      [
+        "potato"
+      ],
+      [
+        "potato"
+      ],
+      [
+        "potato"
+      ],
+      [
+        "potato"
+      ],
+      [
+        "potato"
+      ],
+      [
+        "potato"
+      ],
+      [
+        "potato"
+      ],
+      [
+        "potato"
+      ]
+    ],
+    "result": "potato_crate",
+    "count": 1
+  },
+  {
+    "ingredients": [
+      [
+        "beetroot"
+      ],
+      [
+        "beetroot"
+      ],
+      [
+        "beetroot"
+      ],
+      [
+        "beetroot"
+      ],
+      [
+        "beetroot"
+      ],
+      [
+        "beetroot"
+      ],
+      [
+        "beetroot"
+      ],
+      [
+        "beetroot"
+      ],
+      [
+        "beetroot"
+      ]
+    ],
+    "result": "beetroot_crate",
+    "count": 1
+  },
+  {
+    "ingredients": [
+      [
+        "cabbage"
+      ],
+      [
+        "cabbage"
+      ],
+      [
+        "cabbage"
+      ],
+      [
+        "cabbage"
+      ],
+      [
+        "cabbage"
+      ],
+      [
+        "cabbage"
+      ],
+      [
+        "cabbage"
+      ],
+      [
+        "cabbage"
+      ],
+      [
+        "cabbage"
+      ]
+    ],
+    "result": "cabbage_crate",
+    "count": 1
+  },
+  {
+    "ingredients": [
+      [
+        "tomato"
+      ],
+      [
+        "tomato"
+      ],
+      [
+        "tomato"
+      ],
+      [
+        "tomato"
+      ],
+      [
+        "tomato"
+      ],
+      [
+        "tomato"
+      ],
+      [
+        "tomato"
+      ],
+      [
+        "tomato"
+      ],
+      [
+        "tomato"
+      ]
+    ],
+    "result": "tomato_crate",
+    "count": 1
+  },
+  {
+    "ingredients": [
+      [
+        "onion"
+      ],
+      [
+        "onion"
+      ],
+      [
+        "onion"
+      ],
+      [
+        "onion"
+      ],
+      [
+        "onion"
+      ],
+      [
+        "onion"
+      ],
+      [
+        "onion"
+      ],
+      [
+        "onion"
+      ],
+      [
+        "onion"
+      ]
+    ],
+    "result": "onion_crate",
+    "count": 1
+  },
+  {
+    "ingredients": [
+      [
+        "rice_panicle"
+      ],
+      [
+        "rice_panicle"
+      ],
+      [
+        "rice_panicle"
+      ],
+      [
+        "rice_panicle"
+      ],
+      [
+        "rice_panicle"
+      ],
+      [
+        "rice_panicle"
+      ],
+      [
+        "rice_panicle"
+      ],
+      [
+        "rice_panicle"
+      ],
+      [
+        "rice_panicle"
+      ]
+    ],
+    "result": "rice_bale",
+    "count": 1
+  },
+  {
+    "ingredients": [
+      [
+        "rice"
+      ],
+      [
+        "rice"
+      ],
+      [
+        "rice"
+      ],
+      [
+        "rice"
+      ],
+      [
+        "rice"
+      ],
+      [
+        "rice"
+      ],
+      [
+        "rice"
+      ],
+      [
+        "rice"
+      ],
+      [
+        "rice"
+      ]
+    ],
+    "result": "rice_bag",
+    "count": 1
+  },
+  {
+    "ingredients": [
+      [
+        "straw"
+      ],
+      [
+        "straw"
+      ],
+      [
+        "straw"
+      ],
+      [
+        "straw"
+      ],
+      [
+        "straw"
+      ],
+      [
+        "straw"
+      ],
+      [
+        "straw"
+      ],
+      [
+        "straw"
+      ],
+      [
+        "straw"
+      ]
+    ],
+    "result": "straw_bale",
     "count": 1
   }
 ]

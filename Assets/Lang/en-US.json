@@ -62,7 +62,7 @@
     },
     "FDItemBlock:15": {
       "DisplayName": "Pumpkin Slice",
-      "Description": "A pumpkin slice for cooking or crafting."
+      "Description": "A pumpkin slice for cooking or crafting. Cutting board result: cut Pumpkin with a knife."
     },
     "FDItemBlock:16": {
       "DisplayName": "Cabbage Leaf",
@@ -109,12 +109,12 @@
       "Description": "A slice of pie or cake. Can be eaten directly. Cutting board result: cut Cooked Cod with a knife."
     },
     "FDItemBlock:27": {
-      "DisplayName": "Raw Mutton Chops",
-      "Description": "Food: restores about 1 hunger points. Can be eaten directly. Cutting board result: cut Beef with a knife."
+      "DisplayName": "Raw Venison Chop",
+      "Description": "Raw venison chop. Cut from venison; cook before eating."
     },
     "FDItemBlock:28": {
-      "DisplayName": "Cooked Mutton Chops",
-      "Description": "Food: restores about 3 hunger points. Can be eaten directly. Cutting board result: cut Cooked Beef with a knife."
+      "DisplayName": "Cooked Venison Chop",
+      "Description": "Cooked venison chop. Eat it directly."
     },
     "FDItemBlock:29": {
       "DisplayName": "Ham",
@@ -197,8 +197,8 @@
       "Description": "Food: restores about 10 hunger points. Can be eaten directly. Crafted at a workbench."
     },
     "FDItemBlock:49": {
-      "DisplayName": "Mutton Wrap",
-      "Description": "Food: restores about 10 hunger points. Can be eaten directly. Crafted at a workbench."
+      "DisplayName": "Venison Wrap",
+      "Description": "Food: restores about 10 hunger points. Can be eaten directly."
     },
     "FDItemBlock:50": {
       "DisplayName": "Dumplings",
@@ -281,16 +281,16 @@
       "Description": "Food: restores about 12 hunger points. Can be eaten directly. Cooking pot recipe: put Minced Beef, Raw Pasta, Tomato Sauce in a pot above a lit stove."
     },
     "FDItemBlock:70": {
-      "DisplayName": "Pasta with Mutton Chop",
-      "Description": "Food: restores about 12 hunger points. Can be eaten directly. Cooking pot recipe: put Beef, Raw Pasta, Tomato Sauce in a pot above a lit stove."
+      "DisplayName": "Pasta with Venison Chop",
+      "Description": "Food: restores about 12 hunger points. Can be eaten directly."
     },
     "FDItemBlock:71": {
       "DisplayName": "Mushroom Rice",
       "Description": "Food: restores about 12 hunger points. Can be eaten directly. Cooking pot recipe: put Brown Mushroom, Red Mushroom, Rice, Carrot in a pot above a lit stove."
     },
     "FDItemBlock:72": {
-      "DisplayName": "Roasted Mutton Chops",
-      "Description": "Food: restores about 14 hunger points. Can be eaten directly. Crafted at a workbench."
+      "DisplayName": "Roasted Venison Chops",
+      "Description": "Food: restores about 14 hunger points. Can be eaten directly."
     },
     "FDItemBlock:73": {
       "DisplayName": "Vegetable Noodles",
@@ -384,18 +384,6 @@
       "DisplayName": "Honey Bottle",
       "Description": "A bottle of honey for sweet recipes."
     },
-    "FDItemBlock:96": {
-      "DisplayName": "Gold Ingot",
-      "Description": "A gold ingot used for advanced recipes."
-    },
-    "FDItemBlock:97": {
-      "DisplayName": "Gold Nugget",
-      "Description": "A small gold nugget used in recipes. Furnace recipe: smelt Golden Knife."
-    },
-    "FDItemBlock:98": {
-      "DisplayName": "Netherite Ingot",
-      "Description": "A netherite ingot used for advanced recipes."
-    },
     "FDItemBlock:99": {
       "DisplayName": "Kelp",
       "Description": "Kelp. Dry it or use it in cooking."
@@ -444,17 +432,13 @@
       "DisplayName": "Iron Knife",
       "Description": "A knife for the cutting board; also a light weapon."
     },
-    "FDItemBlock:111": {
-      "DisplayName": "Golden Knife",
-      "Description": "A knife for the cutting board; also a light weapon."
-    },
     "FDItemBlock:112": {
       "DisplayName": "Diamond Knife",
       "Description": "A knife for the cutting board; also a light weapon."
     },
     "FDItemBlock:113": {
-      "DisplayName": "Netherite Knife",
-      "Description": "A knife for the cutting board; also a light weapon."
+      "DisplayName": "Raw Venison",
+      "Description": "Raw venison. Cut it into venison chops, or cook it."
     },
     "FDSeedItemBlock:0": {
       "DisplayName": "Cabbage Seeds",
@@ -522,46 +506,6 @@
     },
     "FDCabinetBlock:0": {
       "DisplayName": "Oak Cabinet",
-      "Description": "Cabinet. Right-click to open 27 storage slots."
-    },
-    "FDCabinetBlock:1": {
-      "DisplayName": "Spruce Cabinet",
-      "Description": "Cabinet. Right-click to open 27 storage slots."
-    },
-    "FDCabinetBlock:2": {
-      "DisplayName": "Birch Cabinet",
-      "Description": "Cabinet. Right-click to open 27 storage slots."
-    },
-    "FDCabinetBlock:3": {
-      "DisplayName": "Jungle Cabinet",
-      "Description": "Cabinet. Right-click to open 27 storage slots."
-    },
-    "FDCabinetBlock:4": {
-      "DisplayName": "Acacia Cabinet",
-      "Description": "Cabinet. Right-click to open 27 storage slots."
-    },
-    "FDCabinetBlock:5": {
-      "DisplayName": "Dark Oak Cabinet",
-      "Description": "Cabinet. Right-click to open 27 storage slots."
-    },
-    "FDCabinetBlock:6": {
-      "DisplayName": "Mangrove Cabinet",
-      "Description": "Cabinet. Right-click to open 27 storage slots."
-    },
-    "FDCabinetBlock:7": {
-      "DisplayName": "Cherry Cabinet",
-      "Description": "Cabinet. Right-click to open 27 storage slots."
-    },
-    "FDCabinetBlock:8": {
-      "DisplayName": "Bamboo Cabinet",
-      "Description": "Cabinet. Right-click to open 27 storage slots."
-    },
-    "FDCabinetBlock:9": {
-      "DisplayName": "Crimson Cabinet",
-      "Description": "Cabinet. Right-click to open 27 storage slots."
-    },
-    "FDCabinetBlock:10": {
-      "DisplayName": "Warped Cabinet",
       "Description": "Cabinet. Right-click to open 27 storage slots."
     },
     "FDCrateBlock:0": {
@@ -860,69 +804,9 @@
       "DisplayName": "Canvas Sign",
       "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
     },
-    "FDCanvasSignBlock:1": {
-      "DisplayName": "White Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:2": {
-      "DisplayName": "Orange Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:3": {
-      "DisplayName": "Magenta Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:4": {
-      "DisplayName": "Light Blue Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:5": {
-      "DisplayName": "Yellow Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:6": {
-      "DisplayName": "Lime Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:7": {
-      "DisplayName": "Pink Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:8": {
-      "DisplayName": "Gray Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:9": {
-      "DisplayName": "Light Gray Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:10": {
-      "DisplayName": "Cyan Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:11": {
-      "DisplayName": "Purple Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:12": {
-      "DisplayName": "Blue Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:13": {
-      "DisplayName": "Brown Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:14": {
-      "DisplayName": "Green Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:15": {
-      "DisplayName": "Red Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
-    },
-    "FDCanvasSignBlock:16": {
-      "DisplayName": "Black Canvas Sign",
-      "Description": "A canvas sign in 17 colors with standing, wall and hanging mounts."
+    "FDItemBlock:114": {
+      "DisplayName": "Cooked Venison",
+      "Description": "Cooked venison. Eat it directly."
     }
   },
   "ContentWidgets": {

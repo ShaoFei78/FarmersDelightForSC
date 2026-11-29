@@ -72,10 +72,10 @@ namespace Game {
 
     /// <summary>Five Farmer's Delight knife tiers (flint/iron/gold/diamond/netherite).</summary>
     public class FDKnifeBlock : FlatBlock {
-        public static readonly string[] KnifeNames = ["flint_knife", "iron_knife", "golden_knife", "diamond_knife", "netherite_knife"];
-        public static readonly int[] Durabilities = [80, 250, 32, 1561, 2031];
-        public static readonly int[] ToolLevels = [1, 2, 2, 3, 4];
-        public static readonly float[] MeleePowers = [2f, 3f, 2f, 4f, 5f];
+        public static readonly string[] KnifeNames = ["flint_knife", "iron_knife", "diamond_knife"];
+        public static readonly int[] Durabilities = [80, 250, 1561];
+        public static readonly int[] ToolLevels = [1, 2, 3];
+        public static readonly float[] MeleePowers = [2f, 3f, 4f];
 
         public Texture2D m_texture;
 

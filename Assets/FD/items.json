@@ -325,7 +325,7 @@
   },
   {
     "index": 27,
-    "name": "mutton_chops",
+    "name": "venison_chops",
     "kind": "item",
     "slot": 27,
     "nutrition": 1,
@@ -337,7 +337,7 @@
   },
   {
     "index": 28,
-    "name": "cooked_mutton_chops",
+    "name": "cooked_venison_chops",
     "kind": "item",
     "slot": 28,
     "nutrition": 3,
@@ -589,7 +589,7 @@
   },
   {
     "index": 49,
-    "name": "mutton_wrap",
+    "name": "venison_wrap",
     "kind": "item",
     "slot": 49,
     "nutrition": 10,
@@ -841,7 +841,7 @@
   },
   {
     "index": 70,
-    "name": "pasta_with_mutton_chop",
+    "name": "pasta_with_venison_chop",
     "kind": "item",
     "slot": 70,
     "nutrition": 12,
@@ -865,7 +865,7 @@
   },
   {
     "index": 72,
-    "name": "roasted_mutton_chops",
+    "name": "roasted_venison_chops",
     "kind": "item",
     "slot": 72,
     "nutrition": 14,
@@ -1152,42 +1152,6 @@
     "rot": 120
   },
   {
-    "index": 96,
-    "name": "gold_ingot",
-    "kind": "item",
-    "slot": 96,
-    "nutrition": 0,
-    "saturation": 0.0,
-    "stack": 40,
-    "foodType": "None",
-    "sickness": 0.0,
-    "rot": 120
-  },
-  {
-    "index": 97,
-    "name": "gold_nugget",
-    "kind": "item",
-    "slot": 97,
-    "nutrition": 0,
-    "saturation": 0.0,
-    "stack": 40,
-    "foodType": "None",
-    "sickness": 0.0,
-    "rot": 120
-  },
-  {
-    "index": 98,
-    "name": "netherite_ingot",
-    "kind": "item",
-    "slot": 98,
-    "nutrition": 0,
-    "saturation": 0.0,
-    "stack": 40,
-    "foodType": "None",
-    "sickness": 0.0,
-    "rot": 120
-  },
-  {
     "index": 99,
     "name": "kelp",
     "kind": "item",
@@ -1332,18 +1296,6 @@
     "rot": 120
   },
   {
-    "index": 111,
-    "name": "golden_knife",
-    "kind": "knife",
-    "slot": 111,
-    "nutrition": 0,
-    "saturation": 0.0,
-    "stack": 1,
-    "foodType": "None",
-    "sickness": 0.0,
-    "rot": 120
-  },
-  {
     "index": 112,
     "name": "diamond_knife",
     "kind": "knife",
@@ -1357,13 +1309,25 @@
   },
   {
     "index": 113,
-    "name": "netherite_knife",
-    "kind": "knife",
+    "name": "venison",
+    "kind": "item",
     "slot": 113,
-    "nutrition": 0,
-    "saturation": 0.0,
-    "stack": 1,
-    "foodType": "None",
+    "nutrition": 2,
+    "saturation": 0.3,
+    "stack": 40,
+    "foodType": "Meat",
+    "sickness": 0.2,
+    "rot": 120
+  },
+  {
+    "index": 114,
+    "name": "cooked_venison",
+    "kind": "item",
+    "slot": 114,
+    "nutrition": 8,
+    "saturation": 0.8,
+    "stack": 40,
+    "foodType": "Meat",
     "sickness": 0.0,
     "rot": 120
   }

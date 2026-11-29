@@ -56,6 +56,44 @@ namespace Game {
         }
     }
 
+    public abstract class FDFlatModelBlock : FDCubeBlockBase {
+        public virtual float ModelHeight => 0.25f;
+        public virtual bool HasCollision => true;
+
+        public override bool IsFaceTransparent(SubsystemTerrain subsystemTerrain, int face, int value) => face != 5;
+
+        public override void GenerateTerrainVertices(BlockGeometryGenerator generator, TerrainGeometry geometry, int value, int x, int y, int z) {
+            Texture2D texture = GetDefaultTexture(value);
+            TerrainGeometrySubset[] subsets = texture == null
+                ? geometry.OpaqueSubsetsByFace
+                : geometry.GetGeometry(texture).OpaqueSubsetsByFace;
+            generator.GenerateCubeVertices(
+                this,
+                value,
+                x,
+                y,
+                z,
+                ModelHeight,
+                ModelHeight,
+                ModelHeight,
+                ModelHeight,
+                Color.White,
+                Color.White,
+                Color.White,
+                Color.White,
+                Color.White,
+                -1,
+                subsets
+            );
+        }
+
+        public override BoundingBox[] GetCustomCollisionBoxes(SubsystemTerrain terrain, int value) {
+            return HasCollision
+                ? [new BoundingBox(new Vector3(0f, 0f, 0f), new Vector3(1f, ModelHeight, 1f))]
+                : [];
+        }
+    }
+
     public abstract class FDCrossBlockBase : CrossBlock {
         protected virtual int GetDisplayData(int data) => data;
 
@@ -155,7 +193,8 @@ namespace Game {
         }
     }
 
-    public class FDCookingPotBlock : FDCubeBlockBase {
+    public class FDCookingPotBlock : FDFlatModelBlock {
+        public override float ModelHeight => 0.8f;
         int m_side;
         int m_top;
         int m_bottom;
@@ -181,7 +220,8 @@ namespace Game {
         }
     }
 
-    public class FDSkilletBlock : FDCubeBlockBase {
+    public class FDSkilletBlock : FDFlatModelBlock {
+        public override float ModelHeight => 0.3f;
         int m_side;
         int m_top;
         int m_bottom;
@@ -207,7 +247,8 @@ namespace Game {
         }
     }
 
-    public class FDCuttingBoardBlock : FDCubeBlockBase {
+    public class FDCuttingBoardBlock : FDFlatModelBlock {
+        public override float ModelHeight => 0.1f;
         int m_texture;
 
         public override void Initialize() {
@@ -258,11 +299,11 @@ namespace Game {
     }
 
     public class FDCabinetBlock : FDCubeBlockBase {
-        protected override int GetDisplayData(int data) => data & 15;
-        public static readonly string[] Woods = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped"];
-        int[] m_front = new int[11];
-        int[] m_side = new int[11];
-        int[] m_top = new int[11];
+        protected override int GetDisplayData(int data) => 0;
+        public static readonly string[] Woods = ["oak"];
+        int[] m_front = new int[1];
+        int[] m_side = new int[1];
+        int[] m_top = new int[1];
 
         public override void Initialize() {
             base.Initialize();
@@ -278,7 +319,7 @@ namespace Game {
 
         public override int GetFaceTextureSlot(int face, int value) {
             int data = Terrain.ExtractData(value);
-            int wood = Math.Clamp(data & 15, 0, 10);
+            int wood = 0;
             int facing = (data >> 4) & 3;
             if (face == 4) {
                 return m_top[wood];
@@ -306,7 +347,7 @@ namespace Game {
                     facing = i;
                 }
             }
-            int wood = Terrain.ExtractData(value) & 15;
+            int wood = 0;
             BlockPlacementData result = default;
             result.Value = Terrain.MakeBlockValue(BlockIndex, 0, wood | (facing << 4));
             result.CellFace = raycastResult.CellFace;
