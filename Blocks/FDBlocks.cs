@@ -171,7 +171,7 @@ namespace Game {
             ComponentMiner componentMiner,
             int value,
             TerrainRaycastResult raycastResult) {
-            Vector3 forward = Matrix.CreateFromQuaternion(componentMiner.ComponentCreature.ComponentCreatureModel.EyeRotation).Forward;
+            Vector3 forward = -Matrix.CreateFromQuaternion(componentMiner.ComponentCreature.ComponentCreatureModel.EyeRotation).Forward;
             int facing = 0;
             float maxDot = float.MinValue;
             for (int i = 0; i < 4; i++) {
@@ -205,6 +205,9 @@ namespace Game {
             m_top = FDAtlas.Slot("cooking_pot_top");
             m_bottom = FDAtlas.Slot("cooking_pot_bottom");
             DefaultDisplayName = "Cooking Pot";
+            IsTransparent = true;
+            DefaultIconViewOffset = new Vector3(0f, 2.5f, 0.6f);
+            DefaultIconViewScale = 1.1f;
             DefaultCategory = "Construction";
             DefaultIsInteractive = true;
         }
@@ -218,6 +221,18 @@ namespace Game {
             }
             return m_side;
         }
+        public override bool IsFaceTransparent(SubsystemTerrain subsystemTerrain, int face, int value) => true;
+
+        public override void GenerateTerrainVertices(BlockGeometryGenerator generator, TerrainGeometry geometry, int value, int x, int y, int z) {
+            BlockMesh model = FDBlockModels.Get("cooking_pot");
+            if (model != null) {
+                generator.GenerateShadedMeshVertices(this, x, y, z, model, Color.White, null, null,
+                    geometry.GetGeometry(FDBlockBase.Atlas).SubsetAlphaTest);
+                return;
+            }
+            base.GenerateTerrainVertices(generator, geometry, value, x, y, z);
+        }
+
     }
 
     public class FDSkilletBlock : FDFlatModelBlock {
@@ -232,6 +247,9 @@ namespace Game {
             m_top = FDAtlas.Slot("skillet_top");
             m_bottom = FDAtlas.Slot("skillet_bottom");
             DefaultDisplayName = "Skillet";
+            IsTransparent = true;
+            DefaultIconViewOffset = new Vector3(0f, 2.5f, 0.6f);
+            DefaultIconViewScale = 1.1f;
             DefaultCategory = "Tools";
             DefaultIsInteractive = true;
         }
@@ -245,6 +263,35 @@ namespace Game {
             }
             return m_side;
         }
+        public override bool IsFaceTransparent(SubsystemTerrain subsystemTerrain, int face, int value) => true;
+
+        public override BlockPlacementData GetPlacementValue(SubsystemTerrain subsystemTerrain,
+            ComponentMiner componentMiner,
+            int value,
+            TerrainRaycastResult raycastResult) {
+            Vector3 toPlayer = componentMiner.ComponentCreature.ComponentBody.Position
+                - new Vector3(raycastResult.CellFace.X + 0.5f, raycastResult.CellFace.Y + 0.5f, raycastResult.CellFace.Z + 0.5f);
+            int facing = CellFace.Vector3ToFace(toPlayer, 3);
+            BlockPlacementData result = default;
+            result.Value = Terrain.MakeBlockValue(BlockIndex, 0, facing & 3);
+            result.CellFace = raycastResult.CellFace;
+            return result;
+        }
+
+        public override void GenerateTerrainVertices(BlockGeometryGenerator generator, TerrainGeometry geometry, int value, int x, int y, int z) {
+            BlockMesh model = FDBlockModels.Get("skillet");
+            if (model != null) {
+                int facing = Terrain.ExtractData(value) & 3;
+                Matrix matrix = Matrix.CreateTranslation(-0.5f, 0f, -0.5f)
+                    * Matrix.CreateRotationY(facing * MathF.PI / 2f)
+                    * Matrix.CreateTranslation(0.5f, 0f, 0.5f);
+                generator.GenerateShadedMeshVertices(this, x, y, z, model, Color.White, matrix, null,
+                    geometry.GetGeometry(FDBlockBase.Atlas).SubsetAlphaTest);
+                return;
+            }
+            base.GenerateTerrainVertices(generator, geometry, value, x, y, z);
+        }
+
     }
 
     public class FDCuttingBoardBlock : FDFlatModelBlock {
@@ -255,11 +302,26 @@ namespace Game {
             base.Initialize();
             m_texture = FDAtlas.Slot("cutting_board");
             DefaultDisplayName = "Cutting Board";
+            IsTransparent = true;
+            DefaultIconViewOffset = new Vector3(0f, 2.5f, 0.6f);
+            DefaultIconViewScale = 1.1f;
             DefaultCategory = "Construction";
             DefaultIsInteractive = true;
         }
 
         public override int GetFaceTextureSlot(int face, int value) => m_texture;
+        public override bool IsFaceTransparent(SubsystemTerrain subsystemTerrain, int face, int value) => true;
+
+        public override void GenerateTerrainVertices(BlockGeometryGenerator generator, TerrainGeometry geometry, int value, int x, int y, int z) {
+            BlockMesh model = FDBlockModels.Get("cutting_board");
+            if (model != null) {
+                generator.GenerateShadedMeshVertices(this, x, y, z, model, Color.White, null, null,
+                    geometry.GetGeometry(FDBlockBase.Atlas).SubsetAlphaTest);
+                return;
+            }
+            base.GenerateTerrainVertices(generator, geometry, value, x, y, z);
+        }
+
     }
 
     public class FDBasketBlock : FDCubeBlockBase {
@@ -337,7 +399,7 @@ namespace Game {
             ComponentMiner componentMiner,
             int value,
             TerrainRaycastResult raycastResult) {
-            Vector3 forward = Matrix.CreateFromQuaternion(componentMiner.ComponentCreature.ComponentCreatureModel.EyeRotation).Forward;
+            Vector3 forward = -Matrix.CreateFromQuaternion(componentMiner.ComponentCreature.ComponentCreatureModel.EyeRotation).Forward;
             int facing = 0;
             float maxDot = float.MinValue;
             for (int i = 0; i < 4; i++) {
