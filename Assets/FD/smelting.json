@@ -142,30 +142,30 @@
   {
     "ingredients": [
       [
-        "mutton_chops"
+        "venison_chops"
       ]
     ],
-    "result": "cooked_mutton_chops",
+    "result": "cooked_venison_chops",
     "count": 1,
     "time": 200
   },
   {
     "ingredients": [
       [
-        "mutton_chops"
+        "venison_chops"
       ]
     ],
-    "result": "cooked_mutton_chops",
+    "result": "cooked_venison_chops",
     "count": 1,
     "time": 600
   },
   {
     "ingredients": [
       [
-        "mutton_chops"
+        "venison_chops"
       ]
     ],
-    "result": "cooked_mutton_chops",
+    "result": "cooked_venison_chops",
     "count": 1,
     "time": 100
   },
@@ -228,26 +228,6 @@
     "result": "fried_egg",
     "count": 1,
     "time": 100
-  },
-  {
-    "ingredients": [
-      [
-        "golden_knife"
-      ]
-    ],
-    "result": "gold_nugget",
-    "count": 1,
-    "time": 100
-  },
-  {
-    "ingredients": [
-      [
-        "golden_knife"
-      ]
-    ],
-    "result": "gold_nugget",
-    "count": 1,
-    "time": 200
   },
   {
     "ingredients": [
@@ -256,6 +236,36 @@
       ]
     ],
     "result": "smoked_ham",
+    "count": 1,
+    "time": 200
+  },
+  {
+    "ingredients": [
+      [
+        "venison"
+      ]
+    ],
+    "result": "cooked_venison",
+    "count": 1,
+    "time": 200
+  },
+  {
+    "ingredients": [
+      [
+        "venison"
+      ]
+    ],
+    "result": "cooked_venison",
+    "count": 1,
+    "time": 200
+  },
+  {
+    "ingredients": [
+      [
+        "venison"
+      ]
+    ],
+    "result": "cooked_venison",
     "count": 1,
     "time": 200
   }

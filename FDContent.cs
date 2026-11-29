@@ -323,7 +323,7 @@ namespace Game {
                 return new[] { "wild_cabbages", "wild_onions", "wild_tomatoes", "wild_carrots", "wild_potatoes", "wild_beetroots", "wild_rice", "sandy_shrub" }[Math.Clamp(data & 15, 0, 7)];
             }
             if (block is FDCanvasSignBlock) {
-                int color = Math.Clamp(FDCanvasSignBlock.GetColor(data), 0, 16);
+                int color = Math.Clamp(FDCanvasSignBlock.GetColor(data), 0, FDCanvasSignBlock.Colors.Length - 1);
                 int mount = FDCanvasSignBlock.GetMount(data);
                 string prefix = color == 0 ? "" : FDCanvasSignBlock.Colors[color] + "_";
                 string suffix = mount switch {

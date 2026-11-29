@@ -62,7 +62,7 @@
     },
     "FDItemBlock:15": {
       "DisplayName": "南瓜片",
-      "Description": "南瓜片，可用于烹饪或合成。"
+      "Description": "南瓜片，可用于烹饪或合成。 切菜板产物：用刀切割 食材 获得。"
     },
     "FDItemBlock:16": {
       "DisplayName": "卷心菜叶",
@@ -109,12 +109,12 @@
       "Description": "派或蛋糕的一片。可直接食用。 切菜板产物：用刀切割 熟鳕鱼 获得。"
     },
     "FDItemBlock:27": {
-      "DisplayName": "生羊排",
-      "Description": "食物：恢复约 1 点饥饿值，可直接食用。 切菜板产物：用刀切割 牛肉 获得。"
+      "DisplayName": "生鹿排",
+      "Description": "生鹿排。由鹿肉在切菜板上切制，烤熟后食用。"
     },
     "FDItemBlock:28": {
-      "DisplayName": "熟羊排",
-      "Description": "食物：恢复约 3 点饥饿值，可直接食用。 切菜板产物：用刀切割 熟牛肉 获得。"
+      "DisplayName": "熟鹿排",
+      "Description": "熟鹿排，可直接食用。"
     },
     "FDItemBlock:29": {
       "DisplayName": "火腿",
@@ -197,8 +197,8 @@
       "Description": "食物：恢复约 10 点饥饿值，可直接食用。 工作台合成。"
     },
     "FDItemBlock:49": {
-      "DisplayName": "羊肉卷饼",
-      "Description": "食物：恢复约 10 点饥饿值，可直接食用。 工作台合成。"
+      "DisplayName": "鹿肉卷饼",
+      "Description": "食物：恢复约 10 点饥饿值，可直接食用。"
     },
     "FDItemBlock:50": {
       "DisplayName": "饺子",
@@ -281,16 +281,16 @@
       "Description": "食物：恢复约 12 点饥饿值，可直接食用。 烹饪锅配方：把 牛肉馅、生意面、番茄酱 放入点燃炉灶上方的锅中。"
     },
     "FDItemBlock:70": {
-      "DisplayName": "羊排意面",
-      "Description": "食物：恢复约 12 点饥饿值，可直接食用。 烹饪锅配方：把 牛肉、生意面、番茄酱 放入点燃炉灶上方的锅中。"
+      "DisplayName": "鹿排意面",
+      "Description": "食物：恢复约 12 点饥饿值，可直接食用。"
     },
     "FDItemBlock:71": {
       "DisplayName": "蘑菇饭",
       "Description": "食物：恢复约 12 点饥饿值，可直接食用。 烹饪锅配方：把 棕色蘑菇、红色蘑菇、稻米、胡萝卜 放入点燃炉灶上方的锅中。"
     },
     "FDItemBlock:72": {
-      "DisplayName": "烤羊排",
-      "Description": "食物：恢复约 14 点饥饿值，可直接食用。 工作台合成。"
+      "DisplayName": "烤鹿排",
+      "Description": "食物：恢复约 14 点饥饿值，可直接食用。"
     },
     "FDItemBlock:73": {
       "DisplayName": "蔬菜面",
@@ -384,18 +384,6 @@
       "DisplayName": "蜂蜜瓶",
       "Description": "蜂蜜瓶，用于甜味配方。"
     },
-    "FDItemBlock:96": {
-      "DisplayName": "金锭",
-      "Description": "金锭，用于高级配方。"
-    },
-    "FDItemBlock:97": {
-      "DisplayName": "金粒",
-      "Description": "小金粒，用于合成。 熔炉配方：熔炼 金刀 获得。"
-    },
-    "FDItemBlock:98": {
-      "DisplayName": "下界合金锭",
-      "Description": "下界合金锭，用于高级配方。"
-    },
     "FDItemBlock:99": {
       "DisplayName": "海带",
       "Description": "海带，可烘干或用于烹饪。"
@@ -444,17 +432,13 @@
       "DisplayName": "铁刀",
       "Description": "刀，用于切菜板切割食材，也可作为武器。"
     },
-    "FDItemBlock:111": {
-      "DisplayName": "金刀",
-      "Description": "刀，用于切菜板切割食材，也可作为武器。"
-    },
     "FDItemBlock:112": {
       "DisplayName": "钻石刀",
       "Description": "刀，用于切菜板切割食材，也可作为武器。"
     },
     "FDItemBlock:113": {
-      "DisplayName": "下界合金刀",
-      "Description": "刀，用于切菜板切割食材，也可作为武器。"
+      "DisplayName": "生鹿肉",
+      "Description": "生鹿肉。可在切菜板上切成生鹿排，或烤熟后食用。"
     },
     "FDSeedItemBlock:0": {
       "DisplayName": "卷心菜种子",
@@ -522,46 +506,6 @@
     },
     "FDCabinetBlock:0": {
       "DisplayName": "橡木橱柜",
-      "Description": "橱柜。右击打开 27 格储物空间。"
-    },
-    "FDCabinetBlock:1": {
-      "DisplayName": "云杉木橱柜",
-      "Description": "橱柜。右击打开 27 格储物空间。"
-    },
-    "FDCabinetBlock:2": {
-      "DisplayName": "白桦木橱柜",
-      "Description": "橱柜。右击打开 27 格储物空间。"
-    },
-    "FDCabinetBlock:3": {
-      "DisplayName": "丛林木橱柜",
-      "Description": "橱柜。右击打开 27 格储物空间。"
-    },
-    "FDCabinetBlock:4": {
-      "DisplayName": "金合欢木橱柜",
-      "Description": "橱柜。右击打开 27 格储物空间。"
-    },
-    "FDCabinetBlock:5": {
-      "DisplayName": "深色橡木橱柜",
-      "Description": "橱柜。右击打开 27 格储物空间。"
-    },
-    "FDCabinetBlock:6": {
-      "DisplayName": "红树木橱柜",
-      "Description": "橱柜。右击打开 27 格储物空间。"
-    },
-    "FDCabinetBlock:7": {
-      "DisplayName": "樱花木橱柜",
-      "Description": "橱柜。右击打开 27 格储物空间。"
-    },
-    "FDCabinetBlock:8": {
-      "DisplayName": "竹橱柜",
-      "Description": "橱柜。右击打开 27 格储物空间。"
-    },
-    "FDCabinetBlock:9": {
-      "DisplayName": "绯红木橱柜",
-      "Description": "橱柜。右击打开 27 格储物空间。"
-    },
-    "FDCabinetBlock:10": {
-      "DisplayName": "诡异木橱柜",
       "Description": "橱柜。右击打开 27 格储物空间。"
     },
     "FDCrateBlock:0": {
@@ -860,69 +804,9 @@
       "DisplayName": "粗布告示牌",
       "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
     },
-    "FDCanvasSignBlock:1": {
-      "DisplayName": "白色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:2": {
-      "DisplayName": "橙色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:3": {
-      "DisplayName": "品红色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:4": {
-      "DisplayName": "淡蓝色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:5": {
-      "DisplayName": "黄色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:6": {
-      "DisplayName": "黄绿色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:7": {
-      "DisplayName": "粉红色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:8": {
-      "DisplayName": "灰色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:9": {
-      "DisplayName": "淡灰色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:10": {
-      "DisplayName": "青色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:11": {
-      "DisplayName": "紫色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:12": {
-      "DisplayName": "蓝色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:13": {
-      "DisplayName": "棕色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:14": {
-      "DisplayName": "绿色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:15": {
-      "DisplayName": "红色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
-    },
-    "FDCanvasSignBlock:16": {
-      "DisplayName": "黑色粗布告示牌",
-      "Description": "帆布招牌，17 种颜色，可切换站立/墙面/悬挂。"
+    "FDItemBlock:114": {
+      "DisplayName": "熟鹿肉",
+      "Description": "熟鹿肉，可直接食用。"
     }
   },
   "ContentWidgets": {

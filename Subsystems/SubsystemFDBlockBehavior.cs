@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Engine;
+using GameEntitySystem;
 using TemplatesDatabase;
 
 namespace Game {
@@ -29,6 +30,7 @@ namespace Game {
                 Add<FDPieBlock>();
                 Add<FDFeastBlock>();
                 Add<OakLeavesBlock>();
+                Add<TallGrassBlock>();
                 return result.ToArray();
             }
         }
@@ -62,6 +64,32 @@ namespace Game {
             base.OnBlockAdded(value, oldValue, x, y, z);
         }
 
+        public override void OnEntityRemoved(Entity entity) {
+            base.OnEntityRemoved(entity);
+            ComponentHealth health = entity.FindComponent<ComponentHealth>();
+            ComponentCreature creature = entity.FindComponent<ComponentCreature>();
+            ComponentBody body = entity.FindComponent<ComponentBody>();
+            if (health == null || creature == null || body == null || !health.DeathTime.HasValue) {
+                return;
+            }
+            string name = creature.DisplayName ?? string.Empty;
+            bool target = name.Contains("牛") || name.Contains("鹿") || name.Contains("熊")
+                || name.Contains("Cow") || name.Contains("Deer") || name.Contains("Bear") || name.Contains("Reindeer") || name.Contains("Moose");
+            bool deer = name.Contains("鹿") || name.Contains("Deer") || name.Contains("Reindeer") || name.Contains("Moose");
+            if (deer) {
+                int rawMeat = Terrain.MakeBlockValue(RawMeatBlock.Index);
+                foreach (Pickable pickable in m_subsystemPickables.Pickables) {
+                    if (pickable.Value == rawMeat && Vector3.Distance(pickable.Position, body.Position) < 2f) {
+                        m_subsystemPickables.m_pickablesToRemove.Add(pickable);
+                    }
+                }
+                m_subsystemPickables.AddPickable(FDContent.ItemValue("venison"), 2, body.Position + new Vector3(0f, 0.5f, 0f), new Vector3(0f, 2f, 0f), null);
+            }
+            if (target && m_random.NextDouble() < 0.8) {
+                m_subsystemPickables.AddPickable(FDContent.ItemValue("ham"), 1, body.Position + new Vector3(0f, 0.5f, 0f), new Vector3(0f, 2f, 0f), null);
+            }
+        }
+
         public override void OnBlockRemoved(int value, int newValue, int x, int y, int z) {
             int contents = Terrain.ExtractContents(value);
             if (contents == BlocksManager.GetBlockIndex<OakLeavesBlock>() && newValue == 0) {
@@ -72,6 +100,15 @@ namespace Game {
                 if (m_random.Next(0, 8) == 0) {
                     m_subsystemPickables.AddPickable(FDContent.ItemValue("apple"), 1, position, new Vector3(0f, 2f, 0f), null);
                 }
+            }
+            if (contents == BlocksManager.GetBlockIndex<TallGrassBlock>() && newValue == 0) {
+                m_subsystemPickables.AddPickable(
+                    FDContent.ItemValue("straw"),
+                    1,
+                    new Vector3(x + 0.5f, y + 0.5f, z + 0.5f),
+                    new Vector3(0f, 2f, 0f),
+                    null
+                );
             }
             if (contents == BlocksManager.GetBlockIndex<FDCuttingBoardBlock>()) {
                 ComponentBlockEntity blockEntity = m_subsystemBlockEntities.GetBlockEntity(x, y, z);
@@ -223,9 +260,49 @@ namespace Game {
             }
             int active = miner.ActiveBlockValue;
             int activeContents = Terrain.ExtractContents(active);
+            Block activeBlock = BlocksManager.Blocks[activeContents];
+            Block boardBlock = board.ItemValue != 0 ? BlocksManager.Blocks[Terrain.ExtractContents(board.ItemValue)] : null;
+            bool axe = activeBlock is AxeBlock;
+            if (boardBlock is WoodBlock) {
+                if (!axe) {
+                    Message(miner, "Logs need an axe, not a knife. 原木需要用斧头切割，不能用刀。");
+                    return true;
+                }
+                Vector3 logPosition = blockEntity.Position + new Vector3(0.5f, 0.6f, 0.5f);
+                int planks = BlocksManager.GetBlockIndex<PlanksBlock>();
+                if (planks >= 0) {
+                    m_subsystemPickables.AddPickable(Terrain.MakeBlockValue(planks), 4, logPosition, new Vector3(0f, 1.5f, 0f), null);
+                }
+                m_subsystemPickables.AddPickable(FDContent.ItemValue("tree_bark"), 1, logPosition, new Vector3(0f, 1.5f, 0f), null);
+                board.ItemValue = 0;
+                miner.DamageActiveTool(1);
+                AudioManager.PlaySound("Audio/UI/ButtonClick", 1f, 0f, 0f);
+                return true;
+            }
+            if (axe) {
+                Message(miner, "Axes can only cut logs on the cutting board. 斧头只能用来切原木。");
+                return true;
+            }
+            if (board.ItemValue == 0 && activeBlock is WoodBlock) {
+                miner.RemoveActiveTool(1);
+                board.ItemValue = active;
+                Message(miner, "Placed the log. Hold an axe and right-click to cut. 已放上原木，手持斧头右击切割。");
+                return true;
+            }
+            if (board.ItemValue != 0
+                && Terrain.ExtractContents(board.ItemValue) == BlocksManager.GetBlockIndex<RawFishBlock>()
+                && activeContents == BlocksManager.GetBlockIndex<FDKnifeBlock>()) {
+                string slice = m_random.Next(2) == 0 ? "cod_slice" : "salmon_slice";
+                Vector3 fishPosition = blockEntity.Position + new Vector3(0.5f, 0.6f, 0.5f);
+                m_subsystemPickables.AddPickable(FDContent.ItemValue(slice), 2, fishPosition, new Vector3(0f, 1.5f, 0f), null);
+                board.ItemValue = 0;
+                miner.DamageActiveTool(1);
+                AudioManager.PlaySound("Audio/UI/ButtonClick", 1f, 0f, 0f);
+                return true;
+            }
             if (activeContents == BlocksManager.GetBlockIndex<FDKnifeBlock>()) {
                 int tier = Terrain.ExtractData(active) & 15;
-                int toolLevel = FDKnifeBlock.ToolLevels[Math.Clamp(tier, 0, 4)];
+                int toolLevel = FDKnifeBlock.ToolLevels[Math.Clamp(tier, 0, FDKnifeBlock.ToolLevels.Length - 1)];
                 if (board.ItemValue == 0) {
                     Message(miner, "Place an ingredient first. 先放上食材。");
                     return true;

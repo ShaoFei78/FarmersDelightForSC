@@ -313,8 +313,6 @@ namespace Game {
             AddExtraRecipe(recipes, "sugar", 1, 0f, "sweet_berries", "sweet_berries");
             AddExtraRecipe(recipes, "cocoa_beans", 1, 0f, "sugar", "brown_mushroom");
             AddExtraRecipe(recipes, "honey_bottle", 1, 0f, "sugar", "glass_bottle", "water_bucket");
-            AddExtraRecipe(recipes, "gold_ingot", 1, 0f, "ironingot", "diamond");
-            AddExtraRecipe(recipes, "netherite_ingot", 1, 0f, "gold_ingot", "diamond");
             AddExtraRecipe(recipes, "roast_chicken", 4, 0f, "roast_chicken_block");
             AddExtraRecipe(recipes, "stuffed_pumpkin", 4, 0f, "stuffed_pumpkin_block");
             AddExtraRecipe(recipes, "honey_glazed_ham", 4, 0f, "honey_glazed_ham_block");

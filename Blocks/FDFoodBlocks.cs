@@ -6,7 +6,8 @@ namespace Game {
     /// <summary>
     /// Pie block. Data low 2 bits = pie type, bits 4..7 = remaining servings.
     /// </summary>
-    public class FDPieBlock : FDCubeBlockBase {
+    public class FDPieBlock : FDFlatModelBlock {
+        public override float ModelHeight => 0.25f;
         protected override int GetDisplayData(int data) => FDPieBlock.GetType(data);
         public static readonly string[] Types = ["apple_pie", "sweet_berry_cheesecake", "chocolate_pie", "pumpkin_pie"];
         int[] m_top = new int[4];
@@ -67,7 +68,8 @@ namespace Game {
     /// <summary>
     /// Feast block. Data low 3 bits = feast type, bits 4..7 = remaining servings.
     /// </summary>
-    public class FDFeastBlock : FDCubeBlockBase {
+    public class FDFeastBlock : FDFlatModelBlock {
+        public override float ModelHeight => 0.25f;
         protected override int GetDisplayData(int data) => FDFeastBlock.GetType(data);
         public static readonly string[] Types = ["roast_chicken", "stuffed_pumpkin", "honey_glazed_ham", "shepherds_pie", "gleaming_salad", "rice_roll_medley"];
         int[] m_top = new int[6];
@@ -131,8 +133,8 @@ namespace Game {
         public const int MountWall = 1;
         public const int MountHanging = 2;
         public const int MountWallHanging = 3;
-        public static readonly string[] Colors = ["", "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"];
-        int[] m_textures = new int[17];
+        public static readonly string[] Colors = [""];
+        int[] m_textures = new int[1];
 
         public static int GetColor(int data) => data & 31;
         public static int GetMount(int data) => (data >> 5) & 3;
@@ -148,11 +150,11 @@ namespace Game {
             DefaultCategory = "Construction";
         }
 
-        protected override int GetDisplayData(int data) => GetColor(data);
+        protected override int GetDisplayData(int data) => 0;
 
         public override string GetDisplayName(SubsystemTerrain subsystemTerrain, int value) {
             int data = Terrain.ExtractData(value);
-            int color = Math.Clamp(GetColor(data), 0, 16);
+            int color = 0;
             string key = $"{GetType().Name}:{color}";
             string name = LanguageControl.TryGetBlock(key, "DisplayName", out string display) ? display : DefaultDisplayName;
             return GetMount(data) switch {
@@ -163,13 +165,11 @@ namespace Game {
             };
         }
 
-        public override int GetFaceTextureSlot(int face, int value) => m_textures[Math.Clamp(GetColor(Terrain.ExtractData(value)), 0, 16)];
+        public override int GetFaceTextureSlot(int face, int value) => m_textures[0];
 
         public override IEnumerable<int> GetCreativeValues() {
             for (int mount = 0; mount < 4; mount++) {
-                for (int color = 0; color < 17; color++) {
-                    yield return Terrain.MakeBlockValue(BlockIndex, 0, MakeData(color, mount));
-                }
+                yield return Terrain.MakeBlockValue(BlockIndex, 0, MakeData(0, mount));
             }
         }
 
@@ -177,7 +177,7 @@ namespace Game {
             ComponentMiner componentMiner,
             int value,
             TerrainRaycastResult raycastResult) {
-            int color = GetColor(Terrain.ExtractData(value));
+            int color = 0;
             int mount = raycastResult.CellFace.Face switch {
                 5 => MountHanging,
                 >= 0 and <= 3 => MountWall,
