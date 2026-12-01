@@ -191,7 +191,7 @@ namespace Game {
                 case "honey_glazed_ham_block": return Terrain.MakeBlockValue(BlocksManager.GetBlockIndex<FDFeastBlock>(), 0, FDFeastBlock.MakeData(2, 4));
                 case "shepherds_pie_block": return Terrain.MakeBlockValue(BlocksManager.GetBlockIndex<FDFeastBlock>(), 0, FDFeastBlock.MakeData(3, 4));
                 case "gleaming_salad_block": return Terrain.MakeBlockValue(BlocksManager.GetBlockIndex<FDFeastBlock>(), 0, FDFeastBlock.MakeData(4, 4));
-                case "rice_roll_medley_block": return Terrain.MakeBlockValue(BlocksManager.GetBlockIndex<FDFeastBlock>(), 0, FDFeastBlock.MakeData(5, 4));
+                case "rice_roll_medley_block": return Terrain.MakeBlockValue(BlocksManager.GetBlockIndex<FDFeastBlock>(), 0, FDFeastBlock.MakeData(5, FDFeastBlock.GetMaxServings(5)));
                 case "wild_cabbages": return Terrain.MakeBlockValue(BlocksManager.GetBlockIndex<FDWildCropBlock>(), 0, 0);
                 case "wild_onions": return Terrain.MakeBlockValue(BlocksManager.GetBlockIndex<FDWildCropBlock>(), 0, 1);
                 case "wild_tomatoes": return Terrain.MakeBlockValue(BlocksManager.GetBlockIndex<FDWildCropBlock>(), 0, 2);

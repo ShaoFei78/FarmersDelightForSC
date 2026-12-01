@@ -21,6 +21,15 @@
     "ingredients": [
       [
         "apple_pie_slice"
+      ],
+      [
+        "apple_pie_slice"
+      ],
+      [
+        "apple_pie_slice"
+      ],
+      [
+        "apple_pie_slice"
       ]
     ],
     "result": "apple_pie",
@@ -213,6 +222,15 @@
   },
   {
     "ingredients": [
+      [
+        "chocolate_pie_slice"
+      ],
+      [
+        "chocolate_pie_slice"
+      ],
+      [
+        "chocolate_pie_slice"
+      ],
       [
         "chocolate_pie_slice"
       ]
@@ -695,6 +713,15 @@
     "ingredients": [
       [
         "pumpkin_pie_slice"
+      ],
+      [
+        "pumpkin_pie_slice"
+      ],
+      [
+        "pumpkin_pie_slice"
+      ],
+      [
+        "pumpkin_pie_slice"
       ]
     ],
     "result": "pumpkin_pie",
@@ -749,9 +776,6 @@
       ],
       [
         "cod_roll"
-      ],
-      [
-        "bowl"
       ],
       [
         "cod_roll"
@@ -991,6 +1015,15 @@
   },
   {
     "ingredients": [
+      [
+        "sweet_berry_cheesecake_slice"
+      ],
+      [
+        "sweet_berry_cheesecake_slice"
+      ],
+      [
+        "sweet_berry_cheesecake_slice"
+      ],
       [
         "sweet_berry_cheesecake_slice"
       ]

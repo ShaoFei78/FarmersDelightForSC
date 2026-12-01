@@ -60,6 +60,26 @@ namespace Game {
         public virtual float ModelHeight => 0.25f;
         public virtual bool HasCollision => true;
 
+        /// <summary>Model key used for the inventory/dropped icon, or null for a cube icon.</summary>
+        public virtual string GetIconModelKey(int value) => null;
+
+        /// <summary>Rotation applied before the icon is placed in the inventory.</summary>
+        public virtual Matrix GetIconModelRotation(int value) => Matrix.Identity;
+
+        public override void DrawBlock(PrimitivesRenderer3D primitivesRenderer, int value, Color color, float size,
+            ref Matrix matrix, DrawBlockEnvironmentData environmentData) {
+            string key = GetIconModelKey(value);
+            BlockMesh mesh = key == null ? null : FDBlockModels.Get(key);
+            if (mesh == null) {
+                base.DrawBlock(primitivesRenderer, value, color, size, ref matrix, environmentData);
+                return;
+            }
+            Matrix modelMatrix = GetIconModelRotation(value)
+                * Matrix.CreateTranslation(-0.5f, 0f, -0.5f)
+                * matrix;
+            BlocksManager.DrawMeshBlock(primitivesRenderer, mesh, GetDefaultTexture(value), color, size, ref modelMatrix, environmentData);
+        }
+
         public override bool IsFaceTransparent(SubsystemTerrain subsystemTerrain, int face, int value) => face != 5;
 
         public override void GenerateTerrainVertices(BlockGeometryGenerator generator, TerrainGeometry geometry, int value, int x, int y, int z) {
@@ -212,6 +232,8 @@ namespace Game {
             DefaultIsInteractive = true;
         }
 
+        public override string GetIconModelKey(int value) => "cooking_pot";
+
         public override int GetFaceTextureSlot(int face, int value) {
             if (face == 4) {
                 return m_top;
@@ -252,6 +274,13 @@ namespace Game {
             DefaultIconViewScale = 1.1f;
             DefaultCategory = "Tools";
             DefaultIsInteractive = true;
+        }
+
+        public override string GetIconModelKey(int value) => "skillet";
+
+        public override Matrix GetIconModelRotation(int value) {
+            int facing = Terrain.ExtractData(value) & 3;
+            return Matrix.CreateRotationY(facing * MathF.PI / 2f);
         }
 
         public override int GetFaceTextureSlot(int face, int value) {
@@ -308,6 +337,8 @@ namespace Game {
             DefaultCategory = "Construction";
             DefaultIsInteractive = true;
         }
+
+        public override string GetIconModelKey(int value) => "cutting_board";
 
         public override int GetFaceTextureSlot(int face, int value) => m_texture;
         public override bool IsFaceTransparent(SubsystemTerrain subsystemTerrain, int face, int value) => true;

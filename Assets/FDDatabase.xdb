@@ -6,6 +6,9 @@
     <MemberSubsystemTemplate Name="FDCropGrowth" Guid="f8d747a0-2d99-475e-a444-252467c5306e" InheritanceParent="fefb9590-4972-4893-b02a-76063611b745">
       <Parameter Name="Class" Guid="c9868129-b882-407e-bb3f-22590c3841e7" Value="Game.SubsystemFDCropBehavior" Type="string"/>
     </MemberSubsystemTemplate>
+    <MemberSubsystemTemplate Name="FDWorkstationRenderer" Guid="a1b2c3d4-e5f6-4a70-8b91-0c1d2e3f4a5b" InheritanceParent="fefb9590-4972-4893-b02a-76063611b745">
+      <Parameter Name="Class" Guid="b2c3d4e5-f6a7-4b81-9ca2-1d2e3f4a5b6c" Value="Game.SubsystemFDWorkstationRenderer" Type="string"/>
+    </MemberSubsystemTemplate>
   </ProjectTemplate>
 
   <Folder Name="FarmersDelight" Guid="3a0485c3-f531-4ac8-9f0c-c0f52b4ae24f">
@@ -15,10 +18,31 @@
       <Parameter Name="SlotsCount" Guid="7ecf25e7-4859-493c-ab6e-df695343103e" Value="8" Type="int"/>
       <Parameter Name="CookProgress" Guid="53092653-ee08-4bff-bbcd-01484d89b217" Value="0" Type="float"/>
     </ComponentTemplate>
+    <ComponentTemplate Name="FDWorkstationDisplay" Guid="b3c4d5e6-f7a8-4b90-9ca1-2d3e4f5a6b7c" InheritanceParent="b05700ed-7e4e-4679-98f5-b597f421496b">
+      <Parameter Name="Class" Guid="c4d5e6f7-a8b9-4ca1-8db2-3e4f5a6b7c8d" Value="Game.ComponentFDWorkstationDisplay" Type="string"/>
+      <Parameter Name="LoadOrder" Guid="d5e6f7a8-b9ca-4db2-9ec3-4f5a6b7c8d9e" Value="1" Type="int"/>
+    </ComponentTemplate>
     <ComponentTemplate Name="FDCuttingBoard" Guid="c7f90035-7801-4434-87c9-6364d34df5f7" InheritanceParent="b05700ed-7e4e-4679-98f5-b597f421496b">
       <Parameter Name="Class" Guid="e84bd23a-b47a-4c78-b496-bca0aec5d6ab" Value="Game.ComponentFDCuttingBoard" Type="string"/>
       <Parameter Name="LoadOrder" Guid="15e03b1c-2473-4342-8bb9-93b122afb5c0" Value="1" Type="int"/>
       <Parameter Name="ItemValue" Guid="451ebe66-9c3d-4c51-ae2b-adf2326b66eb" Value="0" Type="int"/>
+    </ComponentTemplate>
+    <ComponentTemplate Name="FDStove" Guid="a4f4c2d1-9b2e-4a71-8c31-1f2e3d4c5b60" InheritanceParent="81a44c6a-c30a-4f53-8d64-0c30aabab8f9">
+      <Parameter Name="Class" Guid="b5f5d3e2-0c3f-4b82-9d42-2a3f4e5d6c71" Value="Game.ComponentFDStove" Type="string"/>
+      <Parameter Name="LoadOrder" Guid="c6a6e4f3-1d40-4c93-ae53-3b4a5f6e7d82" Value="1" Type="int"/>
+      <Parameter Name="SlotsCount" Guid="d7b7f5a4-2e51-4da4-bf64-4c5b6a7f8e93" Value="6" Type="int"/>
+      <Parameter Name="Progress0" Guid="e8c8a6b5-3f62-4eb5-8a75-5d6c7b8a9f04" Value="0" Type="float"/>
+      <Parameter Name="Progress1" Guid="f9d9b7c6-4a73-4fc6-9b86-6e7d8c9ba015" Value="0" Type="float"/>
+      <Parameter Name="Progress2" Guid="a0eae8d7-5b84-4ad7-8c97-7f8e9d0a1b26" Value="0" Type="float"/>
+      <Parameter Name="Progress3" Guid="b1fbf9e8-6c95-4be8-9da8-8a9f0e1b2c37" Value="0" Type="float"/>
+      <Parameter Name="Progress4" Guid="c20c0af9-7da6-4cf9-aeb9-9ba01f2c3d48" Value="0" Type="float"/>
+      <Parameter Name="Progress5" Guid="d31d1b0a-8eb7-4d0a-bfca-acb12a3d4e59" Value="0" Type="float"/>
+    </ComponentTemplate>
+    <ComponentTemplate Name="FDSkillet" Guid="e42e2c1b-9fc8-4e1b-8adb-bdc23b4e5f6a" InheritanceParent="81a44c6a-c30a-4f53-8d64-0c30aabab8f9">
+      <Parameter Name="Class" Guid="f53f3d2c-0ad9-4f2c-9bec-ced34c5f6a7b" Value="Game.ComponentFDSkillet" Type="string"/>
+      <Parameter Name="LoadOrder" Guid="a64a4e3d-1bea-4a3d-8cfd-dfe45d6a7b8c" Value="1" Type="int"/>
+      <Parameter Name="SlotsCount" Guid="b75b5f4e-2cfb-4b4e-9d0e-e0f56e7b8c9d" Value="1" Type="int"/>
+      <Parameter Name="Progress" Guid="c86c605f-3d0c-4c5f-8e1f-f1067f8c9dae" Value="0" Type="float"/>
     </ComponentTemplate>
   </Folder>
 
@@ -37,5 +61,14 @@
   <EntityTemplate Name="FDCuttingBoardEntity" Guid="9f2b21d6-ef69-4a7e-8cde-0f1d5f5f0a11">
     <MemberComponentTemplate Name="BlockEntity" Guid="b5d46f39-3f0e-46d8-9b6d-1f3f0e2a7c21" InheritanceParent="09a85cba-d94e-41b8-9497-f20ed942c17e"/>
     <MemberComponentTemplate Name="FDCuttingBoard" Guid="e7e31b2f-2a1f-4a8e-9c6d-3b4a5c6d7e8f" InheritanceParent="c7f90035-7801-4434-87c9-6364d34df5f7"/>
+  </EntityTemplate>
+
+  <EntityTemplate Name="FDStoveEntity" Guid="d97d7160-4e1d-4d60-9f20-0217809daebf">
+    <MemberComponentTemplate Name="BlockEntity" Guid="e08e8271-5f2e-4e71-a031-132891aebfc0" InheritanceParent="09a85cba-d94e-41b8-9497-f20ed942c17e"/>
+    <MemberComponentTemplate Name="FDStove" Guid="f19f9382-6a3f-4f82-b142-2439a2bfc0d1" InheritanceParent="a4f4c2d1-9b2e-4a71-8c31-1f2e3d4c5b60"/>
+  </EntityTemplate>
+  <EntityTemplate Name="FDSkilletEntity" Guid="a2a0a493-7b4a-4a93-8c53-354ab3c0d1e2">
+    <MemberComponentTemplate Name="BlockEntity" Guid="b3b1b5a4-8c5b-4ba4-9d64-465bc4d1e2f3" InheritanceParent="09a85cba-d94e-41b8-9497-f20ed942c17e"/>
+    <MemberComponentTemplate Name="FDSkillet" Guid="c4c2c6b5-9d6c-4cb5-ae75-576cd5e2f304" InheritanceParent="e42e2c1b-9fc8-4e1b-8adb-bdc23b4e5f6a"/>
   </EntityTemplate>
 </Mod>

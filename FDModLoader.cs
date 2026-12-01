@@ -20,6 +20,7 @@ namespace Game {
 
         public override void BlocksInitalized() {
             FDContent.Initialize();
+            FDVanillaFoodDisplay.EnsureReplaced();
             FDRecipes.EnsureLoaded();
             Log.Information("[FD] Farmer's Delight blocks initialized.");
         }

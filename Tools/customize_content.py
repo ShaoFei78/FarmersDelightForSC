@@ -71,12 +71,32 @@ def main():
     # Remove old items.
     items = [item for item in items if item["name"] not in REMOVE]
     for item in items:
+        item["rot"] = 0
         if item["name"] == "sweet_berries":
             item.update(nutrition=1, saturation=0.1, foodType="Fruit", sickness=0.0)
         elif item["name"] == "milk_bottle":
             item.update(nutrition=1, saturation=0.1, foodType="None", sickness=0.0)
         elif item["name"] == "honey_bottle":
             item.update(nutrition=2, saturation=0.2, foodType="None", sickness=0.0)
+        elif item["name"] in ("apple_cider", "melon_juice"):
+            item.update(nutrition=2, saturation=0.2, foodType="Fruit", sickness=0.0)
+        elif item["name"] == "hot_cocoa":
+            item.update(nutrition=6, saturation=0.6, foodType="None", sickness=0.0)
+        elif item["name"] in ("apple_pie_slice", "sweet_berry_cheesecake_slice",
+                              "chocolate_pie_slice", "pumpkin_pie_slice"):
+            item.update(nutrition=3, saturation=0.3, foodType="Bread", sickness=0.0)
+        elif item["name"] in ("honey_cookie", "sweet_berry_cookie"):
+            item.update(nutrition=2, saturation=0.3, foodType="Bread", sickness=0.0)
+        elif item["name"] == "melon_popsicle":
+            item.update(nutrition=3, saturation=0.3, foodType="Fruit", sickness=0.0)
+        elif item["name"] == "carrot":
+            item.update(nutrition=3, saturation=0.3, foodType="Fruit", sickness=0.0)
+        elif item["name"] in ("potato", "beetroot"):
+            item.update(nutrition=1, saturation=0.3, foodType="Fruit", sickness=0.0)
+        elif item["name"] == "apple":
+            item.update(nutrition=4, saturation=0.3, foodType="Fruit", sickness=0.0)
+        elif item["name"] == "glow_berries":
+            item.update(nutrition=2, saturation=0.1, foodType="Fruit", sickness=0.0)
     by_name = {item["name"]: item for item in items}
     max_index = max(item["index"] for item in items)
     slot = max(item["slot"] for item in items) + 1
@@ -95,7 +115,7 @@ def main():
             "stack": 40,
             "foodType": food_type,
             "sickness": sickness,
-            "rot": 120,
+            "rot": 0,
         })
     items.extend(new_defs)
     save("items.json", items)

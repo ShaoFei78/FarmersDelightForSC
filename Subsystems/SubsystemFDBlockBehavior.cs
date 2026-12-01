@@ -49,6 +49,12 @@ namespace Game {
             else if (contents == BlocksManager.GetBlockIndex<FDCuttingBoardBlock>()) {
                 databaseName = "FDCuttingBoardEntity";
             }
+            else if (contents == BlocksManager.GetBlockIndex<FDStoveBlock>()) {
+                databaseName = "FDStoveEntity";
+            }
+            else if (contents == BlocksManager.GetBlockIndex<FDSkilletBlock>()) {
+                databaseName = "FDSkilletEntity";
+            }
             else if (contents == BlocksManager.GetBlockIndex<FDBasketBlock>()
                 || contents == BlocksManager.GetBlockIndex<FDCabinetBlock>()) {
                 databaseName = "FDContainerEntity";
@@ -220,11 +226,22 @@ namespace Game {
             if (activeBlock.IsPlaceable_(active)) {
                 return false;
             }
+            if (lit && FDRecipes.TrySmeltValue(active, out _)) {
+                ComponentBlockEntity stoveEntity = m_subsystemBlockEntities.GetBlockEntity(raycast.CellFace.X, raycast.CellFace.Y, raycast.CellFace.Z);
+                ComponentFDStove stove = stoveEntity?.Entity.FindComponent<ComponentFDStove>();
+                if (stove != null && stove.AddFood(active)) {
+                    miner.RemoveActiveTool(1);
+                    Message(miner, "Placed on the stove. 已放在炉灶上。");
+                    return true;
+                }
+                Message(miner, "The stove is full. 炉灶位置已满。");
+                return true;
+            }
             if (lit) {
-                Message(miner, "Stove only provides heat. Place a cooking pot or skillet above it first. 炉灶只提供热量，请先把烹饪锅或煎锅放在上方，再对锅放入食物。");
+                Message(miner, "Stove only provides heat. 炉灶只提供热量。");
             }
             else {
-                Message(miner, "Light the stove with fuel first. 先手持燃料右击点燃炉灶。");
+                Message(miner, "Light the stove first. 先点燃炉灶。");
             }
             return true;
         }
@@ -243,13 +260,28 @@ namespace Game {
                 Message(miner, "Hold food to cook in the skillet. 手持食材右击煎锅。");
                 return true;
             }
-            if (!FDRecipes.TrySmeltValue(active, out CraftingRecipe cooked)) {
+            ComponentBlockEntity entity = m_subsystemBlockEntities.GetBlockEntity(raycast.CellFace.X, raycast.CellFace.Y, raycast.CellFace.Z);
+            ComponentFDSkillet skillet = entity?.Entity.FindComponent<ComponentFDSkillet>();
+            if (skillet == null) {
+                Message(miner, "Replace the skillet. 请重新放置煎锅。");
+                return true;
+            }
+            if (!FDRecipes.TrySmeltValue(active, out _)) {
                 Message(miner, "This cannot be cooked in a skillet. 这个食材不能煎。");
                 return true;
             }
+            if (!skillet.AddFood(active)) {
+                Message(miner, "The skillet already contains another food. 煎锅已放有其他食物。");
+                return true;
+            }
             miner.RemoveActiveTool(1);
-            GiveItem(miner, cooked.ResultValue, cooked.ResultCount, raycast);
-            AudioManager.PlaySound("Audio/UI/ButtonClick", 1f, 0f, 0f);
+            AudioManager.PlaySound(
+                $"Audio/FD/Skillet/add_food{m_random.Next(1, 3)}",
+                0.8f,
+                0.9f + (float)m_random.NextDouble() * 0.2f,
+                0f,
+                new Vector3(raycast.CellFace.X + 0.5f, raycast.CellFace.Y + 0.5f, raycast.CellFace.Z + 0.5f)
+            );
             return true;
         }
 
@@ -276,7 +308,7 @@ namespace Game {
                 m_subsystemPickables.AddPickable(FDContent.ItemValue("tree_bark"), 1, logPosition, new Vector3(0f, 1.5f, 0f), null);
                 board.ItemValue = 0;
                 miner.DamageActiveTool(1);
-                AudioManager.PlaySound("Audio/UI/ButtonClick", 1f, 0f, 0f);
+                PlayKnifeSound(blockEntity.Position);
                 return true;
             }
             if (axe) {
@@ -297,7 +329,7 @@ namespace Game {
                 m_subsystemPickables.AddPickable(FDContent.ItemValue(slice), 2, fishPosition, new Vector3(0f, 1.5f, 0f), null);
                 board.ItemValue = 0;
                 miner.DamageActiveTool(1);
-                AudioManager.PlaySound("Audio/UI/ButtonClick", 1f, 0f, 0f);
+                PlayKnifeSound(blockEntity.Position);
                 return true;
             }
             if (activeContents == BlocksManager.GetBlockIndex<FDKnifeBlock>()) {
@@ -319,7 +351,7 @@ namespace Game {
                 }
                 board.ItemValue = 0;
                 miner.DamageActiveTool(1);
-                AudioManager.PlaySound("Audio/UI/ButtonClick", 1f, 0f, 0f);
+                PlayKnifeSound(blockEntity.Position);
                 return true;
             }
             if (board.ItemValue != 0) {
@@ -381,7 +413,21 @@ namespace Game {
             }
             int type = FDFeastBlock.GetType(data);
             string[] portions = ["roast_chicken", "stuffed_pumpkin", "honey_glazed_ham", "shepherds_pie", "gleaming_salad", "kelp_roll_slice"];
-            int portionValue = FDContent.ItemValue(portions[Math.Clamp(type, 0, 5)]);
+            int portionValue;
+            if (type == 5) {
+                // Rice roll medley: three kelp roll slices, three salmon rolls
+                // and two cod rolls, removed in that order.
+                string[] medley = [
+                    "kelp_roll_slice", "kelp_roll_slice", "kelp_roll_slice",
+                    "salmon_roll", "salmon_roll", "salmon_roll",
+                    "cod_roll", "cod_roll"
+                ];
+                int index = Math.Clamp(8 - servings, 0, medley.Length - 1);
+                portionValue = FDContent.ItemValue(medley[index]);
+            }
+            else {
+                portionValue = FDContent.ItemValue(portions[Math.Clamp(type, 0, 4)]);
+            }
             if (!GiveItem(miner, portionValue, 1, raycast)) {
                 return true;
             }
@@ -416,6 +462,16 @@ namespace Game {
                 );
             }
             return true;
+        }
+
+        void PlayKnifeSound(Vector3 position) {
+            AudioManager.PlaySound(
+                $"Audio/FD/CuttingBoard/knife{m_random.Next(1, 3)}",
+                0.9f,
+                0.9f + (float)m_random.NextDouble() * 0.2f,
+                0f,
+                position
+            );
         }
 
         static void Message(ComponentMiner miner, string text) {

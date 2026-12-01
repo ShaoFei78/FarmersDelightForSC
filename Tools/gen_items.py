@@ -217,7 +217,7 @@ def main() -> None:
             "stack": stack,
             "foodType": food_type(name),
             "sickness": 0.2 if name in ("chicken_cuts", "bacon", "minced_beef", "mutton_chops", "cod_slice", "salmon_slice") else 0.0,
-            "rot": 120,
+            "rot": 0,
         })
     atlas.save(os.path.join(OUT, "Textures", "FD", "Items.png"))
     with open(os.path.join(OUT, "FD", "items.json"), "w", encoding="utf-8") as f:
@@ -420,6 +420,8 @@ def main() -> None:
             return text + operation_hint(name, chinese)
         if name.endswith("_slice"):
             text = "派或蛋糕的一片。可直接食用。" if chinese else "A slice of pie or cake. Can be eaten directly."
+            if name in ("apple_pie_slice", "sweet_berry_cheesecake_slice", "chocolate_pie_slice", "pumpkin_pie_slice"):
+                text += "4 片可合成一个完整的派。" if chinese else " Combine 4 slices to craft a whole pie."
             return text + operation_hint(name, chinese)
         if any(k in name for k in ("juice", "cider", "cocoa", "milk_bottle")):
             text = "饮料，可直接饮用。" if chinese else "A drink. Can be consumed directly."
@@ -480,7 +482,7 @@ def main() -> None:
         if cls == "FDSandyShrubBlock":
             return "沙生灌木，装饰植物。" if chinese else "A sandy shrub decoration."
         if cls == "FDPieBlock":
-            return "派。右击取用一片。" if chinese else "Pie. Right-click to take a slice."
+            return "派。右击取用一片。不能放在切菜板上切割；4 片切片可合成一个完整的派。" if chinese else "Pie. Right-click to take a slice. Cannot be cut on a cutting board; combine 4 slices to craft one."
         if cls == "FDFeastBlock":
             return "盛宴。右击取用一份。" if chinese else "Feast. Right-click to take a portion."
         if cls == "FDCanvasSignBlock":

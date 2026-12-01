@@ -232,7 +232,7 @@
   {
     "ingredients": [
       [
-        "beef"
+        "ham"
       ]
     ],
     "result": "smoked_ham",
@@ -263,6 +263,56 @@
     "ingredients": [
       [
         "venison"
+      ]
+    ],
+    "result": "cooked_venison",
+    "count": 1,
+    "time": 200
+  },
+  {
+    "ingredients": [
+      [
+        "beef"
+      ]
+    ],
+    "result": "cooked_beef",
+    "count": 1,
+    "time": 200
+  },
+  {
+    "ingredients": [
+      [
+        "chicken"
+      ]
+    ],
+    "result": "cooked_chicken",
+    "count": 1,
+    "time": 200
+  },
+  {
+    "ingredients": [
+      [
+        "cod"
+      ]
+    ],
+    "result": "cooked_cod",
+    "count": 1,
+    "time": 200
+  },
+  {
+    "ingredients": [
+      [
+        "salmon"
+      ]
+    ],
+    "result": "cooked_salmon",
+    "count": 1,
+    "time": 200
+  },
+  {
+    "ingredients": [
+      [
+        "mutton"
       ]
     ],
     "result": "cooked_venison",

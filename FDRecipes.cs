@@ -306,6 +306,7 @@ namespace Game {
             AddExtraRecipe(recipes, "roast_chicken_block", 1, 0f, "cooked_chicken", "potato", "carrot", "egg", "bread", "onion", "bowl", "potato", "potato");
             AddExtraRecipe(recipes, "horse_feed", 1, 0f, "straw_bale", "apple", "apple", "carrot");
             AddExtraRecipe(recipes, "dried_kelp", 1, 1f, "kelp");
+            AddExtraRecipe(recipes, "smoked_ham", 1, 1f, "ham");
             AddExtraRecipe(recipes, "pumpkin_slice", 4, 0f, "pumpkin");
             AddExtraRecipe(recipes, "cake_slice", 4, 0f, "sweet_berry_cheesecake");
             AddExtraRecipe(recipes, "melon_popsicle", 1, 0f, "melon_juice", "sugar");

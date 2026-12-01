@@ -134,19 +134,19 @@
     },
     "FDItemBlock:33": {
       "DisplayName": "苹果派切片",
-      "Description": "派或蛋糕的一片。可直接食用。 切菜板产物：用刀切割 苹果派 获得。"
+      "Description": "派或蛋糕的一片。可直接食用。4 片可合成一个完整的苹果派。"
     },
     "FDItemBlock:34": {
       "DisplayName": "甜浆果芝士派切片",
-      "Description": "派或蛋糕的一片。可直接食用。 切菜板产物：用刀切割 甜浆果芝士派 获得。"
+      "Description": "派或蛋糕的一片。可直接食用。4 片可合成一个完整的甜浆果芝士派。"
     },
     "FDItemBlock:35": {
       "DisplayName": "巧克力派切片",
-      "Description": "派或蛋糕的一片。可直接食用。 切菜板产物：用刀切割 巧克力派 获得。"
+      "Description": "派或蛋糕的一片。可直接食用。4 片可合成一个完整的巧克力派。"
     },
     "FDItemBlock:36": {
       "DisplayName": "南瓜派切片",
-      "Description": "派或蛋糕的一片。可直接食用。 切菜板产物：用刀切割 南瓜派 获得。"
+      "Description": "派或蛋糕的一片。可直接食用。4 片可合成一个完整的南瓜派。"
     },
     "FDItemBlock:37": {
       "DisplayName": "甜浆果曲奇",
@@ -762,19 +762,19 @@
     },
     "FDPieBlock:0": {
       "DisplayName": "苹果派",
-      "Description": "派。右击取用一片。"
+      "Description": "派。右击取用一片。不能放在切菜板上切割；4 片切片可合成一个完整的派。"
     },
     "FDPieBlock:1": {
       "DisplayName": "甜浆果芝士派",
-      "Description": "派。右击取用一片。"
+      "Description": "派。右击取用一片。不能放在切菜板上切割；4 片切片可合成一个完整的派。"
     },
     "FDPieBlock:2": {
       "DisplayName": "巧克力派",
-      "Description": "派。右击取用一片。"
+      "Description": "派。右击取用一片。不能放在切菜板上切割；4 片切片可合成一个完整的派。"
     },
     "FDPieBlock:3": {
       "DisplayName": "南瓜派",
-      "Description": "派。右击取用一片。"
+      "Description": "派。右击取用一片。不能放在切菜板上切割；4 片切片可合成一个完整的派。"
     },
     "FDFeastBlock:0": {
       "DisplayName": "烤鸡",

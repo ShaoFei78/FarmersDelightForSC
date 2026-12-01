@@ -134,19 +134,19 @@
     },
     "FDItemBlock:33": {
       "DisplayName": "Slice of Apple Pie",
-      "Description": "A slice of pie or cake. Can be eaten directly. Cutting board result: cut Apple Pie with a knife."
+      "Description": "A slice of pie or cake. Can be eaten directly. Combine 4 slices to craft a whole Apple Pie."
     },
     "FDItemBlock:34": {
       "DisplayName": "Slice of Sweet Berry Cheesecake",
-      "Description": "A slice of pie or cake. Can be eaten directly. Cutting board result: cut Sweet Berry Cheesecake with a knife."
+      "Description": "A slice of pie or cake. Can be eaten directly. Combine 4 slices to craft a whole Sweet Berry Cheesecake."
     },
     "FDItemBlock:35": {
       "DisplayName": "Slice of Chocolate Pie",
-      "Description": "A slice of pie or cake. Can be eaten directly. Cutting board result: cut Chocolate Pie with a knife."
+      "Description": "A slice of pie or cake. Can be eaten directly. Combine 4 slices to craft a whole Chocolate Pie."
     },
     "FDItemBlock:36": {
       "DisplayName": "Slice of Pumpkin Pie",
-      "Description": "A slice of pie or cake. Can be eaten directly. Cutting board result: cut Pumpkin Pie with a knife."
+      "Description": "A slice of pie or cake. Can be eaten directly. Combine 4 slices to craft a whole Pumpkin Pie."
     },
     "FDItemBlock:37": {
       "DisplayName": "Sweet Berry Cookie",
@@ -762,19 +762,19 @@
     },
     "FDPieBlock:0": {
       "DisplayName": "Apple Pie",
-      "Description": "Pie. Right-click to take a slice."
+      "Description": "Pie. Right-click to take a slice. Cannot be cut on a cutting board; combine 4 slices to craft one."
     },
     "FDPieBlock:1": {
       "DisplayName": "Sweet Berry Cheesecake",
-      "Description": "Pie. Right-click to take a slice."
+      "Description": "Pie. Right-click to take a slice. Cannot be cut on a cutting board; combine 4 slices to craft one."
     },
     "FDPieBlock:2": {
       "DisplayName": "Chocolate Pie",
-      "Description": "Pie. Right-click to take a slice."
+      "Description": "Pie. Right-click to take a slice. Cannot be cut on a cutting board; combine 4 slices to craft one."
     },
     "FDPieBlock:3": {
       "DisplayName": "Pumpkin Pie",
-      "Description": "Pie. Right-click to take a slice."
+      "Description": "Pie. Right-click to take a slice. Cannot be cut on a cutting board; combine 4 slices to craft one."
     },
     "FDFeastBlock:0": {
       "DisplayName": "Roast Chicken",

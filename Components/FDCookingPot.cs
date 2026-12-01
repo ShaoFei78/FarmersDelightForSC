@@ -141,9 +141,12 @@ namespace Game {
         ComponentBlockEntity m_blockEntity;
         SubsystemTerrain m_subsystemTerrain;
         SubsystemTime m_subsystemTime;
+        SubsystemParticles m_subsystemParticles;
         public float CookProgress;
         public FDCookingRecipe CurrentRecipe;
         float m_heat;
+        float m_smokeTimer;
+        float m_soundTimer;
 
         public UpdateOrder UpdateOrder => UpdateOrder.Default;
         public float HeatLevel => m_heat;
@@ -154,6 +157,7 @@ namespace Game {
             m_blockEntity = Entity.FindComponent<ComponentBlockEntity>(true);
             m_subsystemTerrain = Project.FindSubsystem<SubsystemTerrain>(true);
             m_subsystemTime = Project.FindSubsystem<SubsystemTime>(true);
+            m_subsystemParticles = Project.FindSubsystem<SubsystemParticles>(true);
             CookProgress = valuesDictionary.GetValue("CookProgress", 0f);
         }
 
@@ -171,8 +175,11 @@ namespace Game {
             m_heat = GetHeat(below);
             if (m_heat <= 0f) {
                 CookProgress = Math.Max(0f, CookProgress - dt * 2f);
+                m_smokeTimer = 0f;
+                m_soundTimer = 0f;
                 return;
             }
+            EmitHeatEffects(p, CurrentRecipe != null || GetSlotCount(ResultSlot) > 0, dt);
             List<int> inputs = [];
             for (int i = 0; i < IngredientSlots; i++) {
                 if (GetSlotCount(i) > 0) {
@@ -200,6 +207,29 @@ namespace Game {
                 }
                 CookProgress = 0f;
                 Craft(recipe);
+            }
+        }
+
+        static readonly System.Random s_random = new();
+
+        void EmitHeatEffects(Point3 p, bool hasSoup, float dt) {
+            m_smokeTimer += dt;
+            if (m_smokeTimer >= 2.5f) {
+                m_smokeTimer = 0f;
+                FDWhiteSmokeParticleSystem smoke = new(
+                    new Vector3(p.X + 0.5f, p.Y + 0.82f, p.Z + 0.5f),
+                    4
+                );
+                m_subsystemParticles.AddParticleSystem(smoke);
+            }
+            m_soundTimer += dt;
+            if (m_soundTimer >= 1.2f) {
+                m_soundTimer = 0f;
+                string group = hasSoup ? "boil_soup" : "boil_water";
+                int variants = hasSoup ? 3 : 2;
+                string path = $"Audio/FD/CookingPot/{group}{s_random.Next(1, variants + 1)}";
+                float pitch = 0.9f + (float)s_random.NextDouble() * 0.2f;
+                AudioManager.PlaySound(path, 0.5f, pitch, 0f, new Vector3(p.X + 0.5f, p.Y + 0.5f, p.Z + 0.5f));
             }
         }
 

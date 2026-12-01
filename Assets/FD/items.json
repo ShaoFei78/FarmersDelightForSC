@@ -9,7 +9,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 1,
@@ -21,7 +21,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 2,
@@ -33,7 +33,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 3,
@@ -45,7 +45,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 4,
@@ -57,7 +57,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 5,
@@ -69,7 +69,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 6,
@@ -81,7 +81,7 @@
     "stack": 16,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 7,
@@ -93,7 +93,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 8,
@@ -105,43 +105,43 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 9,
     "name": "hot_cocoa",
     "kind": "item",
     "slot": 9,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 6,
+    "saturation": 0.6,
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 10,
     "name": "apple_cider",
     "kind": "item",
     "slot": 10,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 2,
+    "saturation": 0.2,
     "stack": 16,
-    "foodType": "None",
+    "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 11,
     "name": "melon_juice",
     "kind": "item",
     "slot": 11,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 2,
+    "saturation": 0.2,
     "stack": 16,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 12,
@@ -153,7 +153,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 13,
@@ -165,7 +165,7 @@
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 14,
@@ -177,7 +177,7 @@
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 15,
@@ -189,7 +189,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 16,
@@ -201,7 +201,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 17,
@@ -213,7 +213,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.2,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 18,
@@ -225,7 +225,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 19,
@@ -237,7 +237,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.2,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 20,
@@ -249,7 +249,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 21,
@@ -261,7 +261,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.2,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 22,
@@ -273,7 +273,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 23,
@@ -285,7 +285,7 @@
     "stack": 40,
     "foodType": "Fish",
     "sickness": 0.2,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 24,
@@ -297,7 +297,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 25,
@@ -309,7 +309,7 @@
     "stack": 40,
     "foodType": "Fish",
     "sickness": 0.2,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 26,
@@ -321,7 +321,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 27,
@@ -333,7 +333,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.2,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 28,
@@ -345,7 +345,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 29,
@@ -357,7 +357,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 30,
@@ -369,7 +369,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 31,
@@ -381,7 +381,7 @@
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 32,
@@ -393,91 +393,91 @@
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 33,
     "name": "apple_pie_slice",
     "kind": "item",
     "slot": 33,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 3,
+    "saturation": 0.3,
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 34,
     "name": "sweet_berry_cheesecake_slice",
     "kind": "item",
     "slot": 34,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 3,
+    "saturation": 0.3,
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 35,
     "name": "chocolate_pie_slice",
     "kind": "item",
     "slot": 35,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 3,
+    "saturation": 0.3,
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 36,
     "name": "pumpkin_pie_slice",
     "kind": "item",
     "slot": 36,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 3,
+    "saturation": 0.3,
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 37,
     "name": "sweet_berry_cookie",
     "kind": "item",
     "slot": 37,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 2,
+    "saturation": 0.3,
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 38,
     "name": "honey_cookie",
     "kind": "item",
     "slot": 38,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 2,
+    "saturation": 0.3,
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 39,
     "name": "melon_popsicle",
     "kind": "item",
     "slot": 39,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 3,
+    "saturation": 0.3,
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 40,
@@ -489,7 +489,7 @@
     "stack": 16,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 41,
@@ -501,7 +501,7 @@
     "stack": 16,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 42,
@@ -513,7 +513,7 @@
     "stack": 16,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 43,
@@ -525,7 +525,7 @@
     "stack": 16,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 44,
@@ -537,7 +537,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 45,
@@ -549,7 +549,7 @@
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 46,
@@ -561,7 +561,7 @@
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 47,
@@ -573,7 +573,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 48,
@@ -585,7 +585,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 49,
@@ -597,7 +597,7 @@
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 50,
@@ -609,7 +609,7 @@
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 51,
@@ -621,7 +621,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 52,
@@ -633,7 +633,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 53,
@@ -645,7 +645,7 @@
     "stack": 40,
     "foodType": "Fish",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 54,
@@ -657,7 +657,7 @@
     "stack": 40,
     "foodType": "Fish",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 55,
@@ -669,7 +669,7 @@
     "stack": 40,
     "foodType": "Fish",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 56,
@@ -681,7 +681,7 @@
     "stack": 40,
     "foodType": "Fish",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 57,
@@ -693,7 +693,7 @@
     "stack": 16,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 58,
@@ -705,7 +705,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 59,
@@ -717,7 +717,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 60,
@@ -729,7 +729,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 61,
@@ -741,7 +741,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 62,
@@ -753,7 +753,7 @@
     "stack": 16,
     "foodType": "Fish",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 63,
@@ -765,7 +765,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 64,
@@ -777,7 +777,7 @@
     "stack": 16,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 65,
@@ -789,7 +789,7 @@
     "stack": 16,
     "foodType": "Fish",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 66,
@@ -801,7 +801,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 67,
@@ -813,7 +813,7 @@
     "stack": 16,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 68,
@@ -825,7 +825,7 @@
     "stack": 16,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 69,
@@ -837,7 +837,7 @@
     "stack": 16,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 70,
@@ -849,7 +849,7 @@
     "stack": 16,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 71,
@@ -861,7 +861,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 72,
@@ -873,7 +873,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 73,
@@ -885,7 +885,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 74,
@@ -897,7 +897,7 @@
     "stack": 16,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 75,
@@ -909,7 +909,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 76,
@@ -921,7 +921,7 @@
     "stack": 16,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 77,
@@ -933,7 +933,7 @@
     "stack": 16,
     "foodType": "Fish",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 78,
@@ -945,7 +945,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 79,
@@ -957,7 +957,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 80,
@@ -969,7 +969,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 81,
@@ -981,7 +981,7 @@
     "stack": 40,
     "foodType": "Bread",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 82,
@@ -993,7 +993,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 83,
@@ -1005,7 +1005,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 84,
@@ -1017,7 +1017,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 85,
@@ -1029,7 +1029,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 86,
@@ -1041,7 +1041,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 87,
@@ -1053,7 +1053,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 88,
@@ -1065,43 +1065,43 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 89,
     "name": "carrot",
     "kind": "item",
     "slot": 89,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 3,
+    "saturation": 0.3,
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 90,
     "name": "potato",
     "kind": "item",
     "slot": 90,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 1,
+    "saturation": 0.3,
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 91,
     "name": "beetroot",
     "kind": "item",
     "slot": 91,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 1,
+    "saturation": 0.3,
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 92,
@@ -1113,7 +1113,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 93,
@@ -1125,19 +1125,19 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 94,
     "name": "glow_berries",
     "kind": "item",
     "slot": 94,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 2,
+    "saturation": 0.1,
     "stack": 40,
-    "foodType": "None",
+    "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 95,
@@ -1149,7 +1149,7 @@
     "stack": 16,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 99,
@@ -1161,7 +1161,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 100,
@@ -1173,7 +1173,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 101,
@@ -1185,7 +1185,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 102,
@@ -1197,7 +1197,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 103,
@@ -1209,19 +1209,19 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 104,
     "name": "apple",
     "kind": "item",
     "slot": 104,
-    "nutrition": 0,
-    "saturation": 0.0,
+    "nutrition": 4,
+    "saturation": 0.3,
     "stack": 40,
-    "foodType": "None",
+    "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 105,
@@ -1233,7 +1233,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 106,
@@ -1245,7 +1245,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 107,
@@ -1257,7 +1257,7 @@
     "stack": 40,
     "foodType": "Fruit",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 108,
@@ -1269,7 +1269,7 @@
     "stack": 40,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 109,
@@ -1281,7 +1281,7 @@
     "stack": 1,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 110,
@@ -1293,7 +1293,7 @@
     "stack": 1,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 112,
@@ -1305,7 +1305,7 @@
     "stack": 1,
     "foodType": "None",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 113,
@@ -1317,7 +1317,7 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.2,
-    "rot": 120
+    "rot": 0
   },
   {
     "index": 114,
@@ -1329,6 +1329,6 @@
     "stack": 40,
     "foodType": "Meat",
     "sickness": 0.0,
-    "rot": 120
+    "rot": 0
   }
 ]

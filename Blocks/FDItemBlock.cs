@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Engine;
 using Engine.Graphics;
@@ -62,10 +62,9 @@ namespace Game {
             return def?.Sickness ?? 0f;
         }
 
-        public override int GetRotPeriod(int value) {
-            FDItemDef def = FDItemDefs.Get(Terrain.ExtractData(value));
-            return def?.Rot ?? 0;
-        }
+        // FD items are intentionally non-perishable: there is no rotten-item
+        // texture set for them, so spoilage would only turn them into debris.
+        public override int GetRotPeriod(int value) => 0;
 
         public override string GetCraftingId(int value) => "fditem";
     }

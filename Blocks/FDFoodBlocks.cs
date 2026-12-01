@@ -35,6 +35,12 @@ namespace Game {
         public static int GetServings(int data) => (data >> 4) & 15;
         public static int MakeData(int type, int servings) => (type & 3) | ((servings & 15) << 4);
 
+        public override string GetIconModelKey(int value) {
+            int data = Terrain.ExtractData(value);
+            int servings = Math.Clamp(GetServings(data), 1, 4);
+            return $"{Types[Math.Clamp(GetType(data), 0, 3)]}:{servings}";
+        }
+
         public override bool IsFaceTransparent(SubsystemTerrain subsystemTerrain, int face, int value) => true;
 
         public override void GenerateTerrainVertices(BlockGeometryGenerator generator, TerrainGeometry geometry, int value, int x, int y, int z) {
@@ -132,6 +138,13 @@ namespace Game {
         public static int MakeData(int type, int servings) => (type & 7) | ((servings & 15) << 4);
 
         public static int GetMaxServings(int type) => type == 5 ? 8 : 4;
+
+        public override string GetIconModelKey(int value) {
+            int data = Terrain.ExtractData(value);
+            int type = Math.Clamp(GetType(data), 0, 5);
+            int servings = Math.Clamp(GetServings(data), 0, GetMaxServings(type));
+            return $"{ModelNames[type]}:{servings}";
+        }
 
         public override bool IsFaceTransparent(SubsystemTerrain subsystemTerrain, int face, int value) => true;
 
