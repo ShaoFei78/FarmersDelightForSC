@@ -44,6 +44,11 @@
       <Parameter Name="SlotsCount" Guid="b75b5f4e-2cfb-4b4e-9d0e-e0f56e7b8c9d" Value="1" Type="int"/>
       <Parameter Name="Progress" Guid="c86c605f-3d0c-4c5f-8e1f-f1067f8c9dae" Value="0" Type="float"/>
     </ComponentTemplate>
+    <ComponentTemplate Name="FDCompost" Guid="9a1b2c3d-4e5f-4a6b-8c7d-1e2f3a4b5c6d" InheritanceParent="b05700ed-7e4e-4679-98f5-b597f421496b">
+      <Parameter Name="Class" Guid="ad2b3c4d-5f6a-4b7c-9d8e-2f3a4b5c6d7e" Value="Game.ComponentFDCompost" Type="string"/>
+      <Parameter Name="LoadOrder" Guid="be3c4d5e-6a7b-4c8d-ae9f-3a4b5c6d7e8f" Value="1" Type="int"/>
+      <Parameter Name="StartTime" Guid="cf4d5e6f-7b8c-4d9e-bfa0-4b5c6d7e8f90" Value="-1" Type="float"/>
+    </ComponentTemplate>
   </Folder>
 
   <EntityTemplate Name="FDCookingPotEntity" Guid="1dac6a9a-2c9f-4556-a170-cdbd0eadc485">
@@ -70,5 +75,9 @@
   <EntityTemplate Name="FDSkilletEntity" Guid="a2a0a493-7b4a-4a93-8c53-354ab3c0d1e2">
     <MemberComponentTemplate Name="BlockEntity" Guid="b3b1b5a4-8c5b-4ba4-9d64-465bc4d1e2f3" InheritanceParent="09a85cba-d94e-41b8-9497-f20ed942c17e"/>
     <MemberComponentTemplate Name="FDSkillet" Guid="c4c2c6b5-9d6c-4cb5-ae75-576cd5e2f304" InheritanceParent="e42e2c1b-9fc8-4e1b-8adb-bdc23b4e5f6a"/>
+  </EntityTemplate>
+  <EntityTemplate Name="FDCompostEntity" Guid="ab2c3d4e-5f6a-4b7c-9d8e-2f3a4b5c6d7e">
+    <MemberComponentTemplate Name="BlockEntity" Guid="bc3d4e5f-6a7b-4c8d-ae9f-3a4b5c6d7e8f" InheritanceParent="09a85cba-d94e-41b8-9497-f20ed942c17e"/>
+    <MemberComponentTemplate Name="FDCompost" Guid="cd4e5f6a-7b8c-4d9e-bfa0-4b5c6d7e8f90" InheritanceParent="9a1b2c3d-4e5f-4a6b-8c7d-1e2f3a4b5c6d"/>
   </EntityTemplate>
 </Mod>

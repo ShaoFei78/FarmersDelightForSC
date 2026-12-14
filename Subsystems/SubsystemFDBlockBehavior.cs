@@ -29,6 +29,8 @@ namespace Game {
                 Add<FDSkilletBlock>();
                 Add<FDPieBlock>();
                 Add<FDFeastBlock>();
+                Add<FDRichSoilBlock>();
+                Add<FDOrganicCompostBlock>();
                 Add<OakLeavesBlock>();
                 Add<TallGrassBlock>();
                 return result.ToArray();
@@ -58,6 +60,9 @@ namespace Game {
             else if (contents == BlocksManager.GetBlockIndex<FDBasketBlock>()
                 || contents == BlocksManager.GetBlockIndex<FDCabinetBlock>()) {
                 databaseName = "FDContainerEntity";
+            }
+            else if (contents == BlocksManager.GetBlockIndex<FDOrganicCompostBlock>()) {
+                databaseName = "FDCompostEntity";
             }
             if (databaseName == null) {
                 return;
@@ -132,7 +137,8 @@ namespace Game {
             if (contents == BlocksManager.GetBlockIndex<FDCookingPotBlock>()
                 || contents == BlocksManager.GetBlockIndex<FDCuttingBoardBlock>()
                 || contents == BlocksManager.GetBlockIndex<FDBasketBlock>()
-                || contents == BlocksManager.GetBlockIndex<FDCabinetBlock>()) {
+                || contents == BlocksManager.GetBlockIndex<FDCabinetBlock>()
+                || contents == BlocksManager.GetBlockIndex<FDOrganicCompostBlock>()) {
                 base.OnBlockRemoved(value, newValue, x, y, z);
             }
         }
@@ -156,7 +162,41 @@ namespace Game {
             if (contents == BlocksManager.GetBlockIndex<FDFeastBlock>()) {
                 return InteractFeast(raycastResult, componentMiner, value);
             }
+            if (contents == BlocksManager.GetBlockIndex<FDRichSoilBlock>()) {
+                return InteractRichSoil(raycastResult, componentMiner);
+            }
             return base.OnInteract(raycastResult, componentMiner);
+        }
+
+        bool InteractRichSoil(TerrainRaycastResult raycastResult, ComponentMiner miner) {
+            int active = miner.ActiveBlockValue;
+            if (active == 0) {
+                return false;
+            }
+            Block activeBlock = BlocksManager.Blocks[Terrain.ExtractContents(active)];
+            if (activeBlock is not RakeBlock) {
+                return false;
+            }
+            SubsystemTerrain.ChangeCell(
+                raycastResult.CellFace.X,
+                raycastResult.CellFace.Y,
+                raycastResult.CellFace.Z,
+                Terrain.MakeBlockValue(BlocksManager.GetBlockIndex<FDRichSoilFarmlandBlock>())
+            );
+            miner.DamageActiveTool(1);
+            AudioManager.PlaySound(
+                "Audio/Impacts/Dirt",
+                0.5f,
+                0f,
+                0f,
+                new Vector3(
+                    raycastResult.CellFace.X + 0.5f,
+                    raycastResult.CellFace.Y + 1.25f,
+                    raycastResult.CellFace.Z + 0.5f
+                )
+            );
+            Message(miner, "Tilled rich soil farmland. 已将沃土耙成沃土耕地。");
+            return true;
         }
 
         public override bool InteractBlockEntity(ComponentBlockEntity blockEntity, ComponentMiner componentMiner) {

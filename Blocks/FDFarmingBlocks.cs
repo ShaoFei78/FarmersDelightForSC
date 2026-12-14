@@ -175,6 +175,7 @@ namespace Game {
             m_texture = FDAtlas.Slot("rich_soil");
             DefaultDisplayName = "Rich Soil";
             DefaultCategory = "Construction";
+            DefaultIsInteractive = true;
         }
 
         public override int GetFaceTextureSlot(int face, int value) => m_texture;

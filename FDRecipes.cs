@@ -332,15 +332,106 @@ namespace Game {
             AddExtraRecipe(recipes, "wooden_basket", 1, 0f, "planks", "planks", "planks", "planks", "stick", "stick");
             AddExtraRecipe(recipes, "bamboo_basket", 1, 0f, "planks", "planks", "planks", "planks", "stick", "stick");
             AddExtraRecipe(recipes, "organic_compost", 1, 0f, "dirt", "dirt", "dirt", "straw_bale");
-            AddExtraRecipe(recipes, "rich_soil", 1, 0f, "dirt", "organic_compost");
-            AddExtraRecipe(recipes, "rich_soil_farmland", 1, 0f, "rich_soil", "stick");
             AddExtraRecipe(recipes, "brown_mushroom_colony", 1, 0f, "brown_mushroom", "dirt", "dirt");
             AddExtraRecipe(recipes, "red_mushroom_colony", 1, 0f, "red_mushroom", "dirt", "dirt");
+        }
+
+        static bool TryCraftWoodenSlab(string[] actualIngredients, out CraftingRecipe result) {
+            result = null;
+            if (actualIngredients == null || actualIngredients.Length < 9) {
+                return false;
+            }
+            int[] rows = [0, 3, 6];
+            foreach (int start in rows) {
+                int end = start + 3;
+                bool rowMatch = true;
+                for (int i = 0; i < 9; i++) {
+                    bool inRow = i >= start && i < end;
+                    if (inRow) {
+                        if (string.IsNullOrEmpty(actualIngredients[i])) {
+                            rowMatch = false;
+                            break;
+                        }
+                        CraftingRecipesManager.DecodeIngredient(actualIngredients[i], out string craftingId, out _);
+                        if (craftingId != "planks") {
+                            rowMatch = false;
+                            break;
+                        }
+                        Block[] blocks = BlocksManager.FindBlocksByCraftingId(craftingId);
+                        if (blocks.Length == 0 || blocks[0] is not PlanksBlock) {
+                            rowMatch = false;
+                            break;
+                        }
+                    }
+                    else if (!string.IsNullOrEmpty(actualIngredients[i])) {
+                        rowMatch = false;
+                        break;
+                    }
+                }
+                if (!rowMatch) {
+                    continue;
+                }
+                int slab = BlocksManager.GetBlockIndex<WoodenSlabBlock>();
+                if (slab < 0) {
+                    return false;
+                }
+                result = new CraftingRecipe {
+                    ResultValue = Terrain.MakeBlockValue(slab),
+                    ResultCount = 6,
+                    Ingredients = actualIngredients,
+                    Description = "FD"
+                };
+                return true;
+            }
+            return false;
+        }
+
+        static bool TryCraftWoodenBowl(string[] actualIngredients, out CraftingRecipe result) {
+            result = null;
+            if (actualIngredients == null || actualIngredients.Length < 9) {
+                return false;
+            }
+            int[] usedSlots = [0, 2, 4]; // (row 1,col 1), (row 1,col 3), (row 2,col 2)
+            for (int i = 0; i < 9; i++) {
+                if (Array.IndexOf(usedSlots, i) < 0 && !string.IsNullOrEmpty(actualIngredients[i])) {
+                    return false;
+                }
+            }
+            foreach (int slot in usedSlots) {
+                if (string.IsNullOrEmpty(actualIngredients[slot])) {
+                    return false;
+                }
+                CraftingRecipesManager.DecodeIngredient(actualIngredients[slot], out string craftingId, out _);
+                if (craftingId != "woodenslab") {
+                    return false;
+                }
+                Block[] blocks = BlocksManager.FindBlocksByCraftingId(craftingId);
+                if (blocks.Length == 0 || blocks[0] is not WoodenSlabBlock) {
+                    return false;
+                }
+            }
+            int bowl = FDContent.ItemValue("bowl");
+            if (bowl == 0) {
+                return false;
+            }
+            result = new CraftingRecipe {
+                ResultValue = bowl,
+                ResultCount = 1,
+                Ingredients = actualIngredients,
+                Description = "FD"
+            };
+            return true;
         }
 
         public static bool TryCraft(string[] actualIngredients, out CraftingRecipe result) {
             EnsureLoaded();
             result = null;
+            if (TryCraftWoodenSlab(actualIngredients, out result)) {
+                return true;
+            }
+            if (TryCraftWoodenBowl(actualIngredients, out result)) {
+                return true;
+            }
             List<int> actual = GetActual(actualIngredients);
             if (actual == null || actual.Count == 0) {
                 return false;
@@ -384,6 +475,7 @@ namespace Game {
                 result = new CraftingRecipe {
                     ResultValue = entry.ResultValue,
                     ResultCount = entry.ResultCount,
+                    RequiredHeatLevel = 1f,
                     Ingredients = ingredients ?? [],
                     Description = "FD smelting"
                 };

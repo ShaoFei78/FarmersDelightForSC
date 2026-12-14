@@ -1,8 +1,8 @@
 {
   "Name": "Farmer's Delight for Survivalcraft 农夫乐事",
-  "Version": "1.3.0",
+  "Version": "1.4.0",
   "ApiVersion": "1.9.5.1",
-  "Description": "A content port of Farmer's Delight 1.21: crops, food, knives, dynamic workstations, white smoke, Java sounds, pies, feasts and decorations. 农夫乐事内容移植：作物、食物、刀具、动态工作站、白烟、Java 音效、派、盛宴与装饰。",
+  "Description": "A content port of Farmer's Delight 1.21: crops, food, knives, dynamic workstations, rich soil farming, white smoke, Java sounds, pies, feasts and decorations. 农夫乐事内容移植：作物、食物、刀具、动态工作站、沃土农业、白烟、Java 音效、派、盛宴与装饰。",
   "ScVersion": "2.4.0.0",
   "LoadOrder": -10001,
   "NonPersistentMod": false,

@@ -60,8 +60,10 @@ namespace Game {
             }
             int belowValue = SubsystemTerrain.Terrain.GetCellValue(x, y - 1, z);
             Block below = BlocksManager.Blocks[Terrain.ExtractContents(belowValue)];
-            bool rich = below is FDRichSoilBlock or FDRichSoilFarmlandBlock;
-            float chance = rich ? 0.22f : 0.1f;
+            bool richFarmland = below is FDRichSoilFarmlandBlock;
+            // Target roughly the same maturity time as vanilla rye on rich
+            // farmland: 8 cabbage stages or 4 onion/tomato/rice stages.
+            float chance = richFarmland ? (maxStage + 1) / 18f : 0.1f;
             if (m_random.Float(0f, 1f) > chance) {
                 return;
             }

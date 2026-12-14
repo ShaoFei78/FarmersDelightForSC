@@ -9,6 +9,17 @@ namespace Game {
             ModsManager.RegisterHook("OnTerrainContentsGenerated", this);
             ModsManager.RegisterHook("OnLoadingFinished", this);
             ModsManager.RegisterHook("CraftingRecipesManagerInitialize", this);
+            ModsManager.RegisterHook("GrowPlant", this);
+        }
+
+        public override void GrowPlant(
+            SubsystemPlantBlockBehavior subsystemPlantBlockBehavior,
+            int x,
+            int y,
+            int z,
+            int pollPass,
+            out bool skipVanilla) {
+            skipVanilla = FDRichRyeGrowth.TryGrow(subsystemPlantBlockBehavior, x, y, z, pollPass);
         }
 
         public override void CraftingRecipesManagerInitialize(List<CraftingRecipe> recipes, ref bool sort) {
